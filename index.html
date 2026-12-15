@@ -1221,7 +1221,7 @@ async function getRaids(){if(!sb||gr)return;gr=1;try{
  const me=await sb.from('players').select('trophies,shield_until').eq('id',ME).single();if(me.data){S.tr=me.data.trophies;const su=me.data.shield_until?Date.parse(me.data.shield_until):0;S.shield=su>TNOW()?su:0}
  save();let who='';try{const qq=await sb.rpc('raid_names',{p_ids:[...new Set(r.data.map(x=>x.attacker))]});who='Atacó: '+qq.data.map(p=>esc(p.name)).join(', ')}catch(e){}btlPoll();
 }finally{gr=0}}
-function syncBase(f){if(!sb||!ME||BAN||mode!='v'||!_ent)return;const n=Date.now();if(!f&&n-lastT<10000)return;
+var _lb=0;function syncBase(f){if(!sb||!ME||BAN||mode!='v'||!_ent)return;const n=Date.now();if(n-_lb>3000){_lb=n;try{localStorage.setItem('br_bk_'+ME,JSON.stringify({t:n,s:S}))}catch(e){}}if(!f&&n-lastT<180000)return;
  const p={p_name:S.name,p_save:S},j=JSON.stringify(p);
  if(j===lastW)return;lastT=n;lastW=j;
  /* v58: el servidor valida la partida (save_state). Si detecta oro/elixir imposible, devuelve la última partida válida */
@@ -1356,6 +1356,7 @@ async function enter(u){try{
  const me=await Promise.race([sb.from('players').select('trophies,save,shield_until,name').eq('id',ME).maybeSingle(),new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),25000))]);
  if(me.error)throw me.error;
  if(me.data&&me.data.save){S=me.data.save;S.army={...fresh().army,...S.army};S.sp=S.sp||fresh().sp;S.b.forEach(b=>{if(b.hp<=0)b.hp=b.max})}else S=fresh();
+ try{const bk=JSON.parse(localStorage.getItem('br_bk_'+ME)||'null');if(bk&&bk.s&&Array.isArray(bk.s.b)&&me.data&&me.data.save&&Array.isArray(S.b)){const hl=a=>a.reduce((m,x)=>x.t=='hall'?Math.max(m,x.lv|0):m,1);if(bk.s.b.length>=8&&(S.b.length<bk.s.b.length*.6||hl(S.b)<hl(bk.s.b))&&(bk.s.ra||'')==(S.ra||'')){const nm0=S.name;S=bk.s;S.army={...fresh().army,...S.army};S.sp=S.sp||fresh().sp;S.b.forEach(b=>{if(b.hp<=0)b.hp=b.max});window._restoredLocal=1}}}catch(e){}
  S.name=(me.data&&me.data.name)||nm;S.sc=S.sc||0;mode='v';pk=null;tab=null;sel=null;
  if(!me.data){let ir;try{ir=await sb.rpc('init_player',{p_name:(window.PENDNAME||(window.NM89?NM89(nm):nm)),p_code:PENDCODE})}catch(e){ir={error:{message:'Error de conexión'}}}
   if(ir&&ir.error){const m=ir.error.message||'Error';authEl.style.display='flex';document.getElementById('am').textContent=/MANTENIMIENTO|BETA_TERMINADA/.test(m)?'':(/inv[aá]lid|v[aá]lid|usado/i.test(m)?m+'. Si ya creaste el usuario, escribe tu código y pulsa Entrar.':(!PENDCODE?'Escribe tu código de invitación para activar la cuenta.':m));try{await sb.auth.signOut()}catch(e){}ME=null;return}
@@ -3652,7 +3653,7 @@ document.addEventListener('DOMContentLoaded',()=>{});
  if(b.dataset.rpx!=null){closeMsg();rpExit()}else if(b.dataset.rps!=null)RPL.sp=RPL.sp==1?2:RPL.sp==2?4:1;else RPL.pause=!RPL.pause;ui()},true)})();
 /* ---- venganza ---- */
 async function btlPoll(){if(!sb||!ME||OFFLINE)return;try{const r=await sb.rpc('revenge_status');if(r.error||!r.data)return;RVS={n:r.data.n|0,left:r.data.left|0,at:performance.now()}}catch(e){}}
-setInterval(()=>{if(mode=='v')btlPoll()},120000);setTimeout(btlPoll,6000);
+setInterval(()=>{if(mode=='v')btlPoll()},300000);setTimeout(btlPoll,6000);
 function rvLeft(){return RVS&&RVS.n>0?RVS.left-(performance.now()-RVS.at)/1000:0}
 function btlBtn(){const rv=rvLeft()>0;return `<button class="db atk btl${rv?' rv':''}" data-a=1><i>${BRI.atk}</i>${rv?'<span class=bfx><u>🔥</u><u>🔥</u><u>🔥</u></span>':''}Batalla</button>`}
 async function startRevenge(id){if(!sb)return;
@@ -4036,7 +4037,9 @@ function leagueOf(tr){let r=LEAGUES[0];for(const l of LEAGUES)if((tr|0)>=l[0])r=
 var GST=null,MM={on:0,seen:[],cur:null,load:0,msg:'',cost:0,paid:0,warn:0},FBV={on:0,kind:'bug',list:null,busy:0,msg:''};
 const myHall=()=>Math.max(1,...(S&&S.b?S.b.filter(x=>x.t=='hall').map(x=>x.lv):[1]));
 /* --- interceptar errores de mantenimiento / fin de beta en cualquier llamada al servidor --- */
-function sbHook(){if(!sb||sb._hk)return;sb._hk=1;const o=sb.rpc.bind(sb);sb.rpc=function(n,a,opt){const p=o(n,a,opt);return Promise.resolve(p).then(r=>{try{if(r&&r.error&&/MANTENIMIENTO|BETA_TERMINADA/.test(r.error.message||''))bgate(r.error.message)}catch(e){}return r})}}
+const LZ81=new Set(['profile_state','trn_state','clan_state','pass_state','pre_state','ref_me','pl_state','ad_state','events_state']);let LZI81=0,LZT81={};['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{LZI81=Date.now()},true));
+function lzGate81(o){return function(n,a,opt){if(LZ81.has(n)){const t=Date.now();if(t-LZI81<6000)LZT81[n]=t;else if(performance.now()<90000||(LZT81[n]&&t-LZT81[n]<600000))return Promise.resolve({data:null,error:{message:'diferido'}});else LZT81[n]=t}return o(n,a,opt)}}
+function sbHook(){if(!sb||sb._hk)return;sb._hk=1;const o=lzGate81(sb.rpc.bind(sb));sb.rpc=function(n,a,opt){const p=o(n,a,opt);return Promise.resolve(p).then(r=>{try{if(r&&r.error&&/MANTENIMIENTO|BETA_TERMINADA/.test(r.error.message||''))bgate(r.error.message)}catch(e){}return r})}}
 function bgate(m){let t='🛠️ Mantenimiento',x=String(m||'');if(/^BETA_TERMINADA/.test(x)){t='🏁 Beta terminada';x=x.replace(/^BETA_TERMINADA:\s*/,'')}else x=x.replace(/^MANTENIMIENTO:\s*/,'');
  let el=document.getElementById('bgate');if(!el){el=document.createElement('div');el.id='bgate';document.body.appendChild(el);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.bg=='re'){gstLoad(true)}else if(b.dataset.bg=='out'){el.style.display='none';logout()}else if(b.dataset.bg=='adm'){el.style.display='none'}})}
  el.innerHTML=`<div class=fc><h2>${t}</h2><p>${esc(x)}</p><div class=row><button data-bg=re>🔄 Reintentar</button>${ME?'<button data-bg=out>🚪 Cerrar sesión</button>':'<button data-bg=adm>🔑 Soy administrador</button>'}</div></div>`;el.style.display='flex'}
@@ -11252,6 +11255,7 @@ function sync(){const hide=inBattle();H.style.display=R.style.display=hide?'none
 setInterval(sync,600);setTimeout(sync,300);
 })();
 
+(function(){const e0=endAttack;endAttack=function(){const r=e0.apply(this,arguments);setTimeout(()=>{try{syncBase(true)}catch(e){}},1500);return r}})();
 ck('fin');
 /* ===== pre96: Gran Lanzamiento (cuenta atrás, ranking de invitados, check-in, premios) ===== */
 (function(){
