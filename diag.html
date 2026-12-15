@@ -1,0 +1,39 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Base Rush · Diagnóstico de conexión</title>
+<style>body{margin:0;background:#0e1626;color:#eaf0ff;font:15px/1.45 system-ui,sans-serif;padding:18px 16px 40px;max-width:560px;margin-inline:auto}
+h1{font-size:20px;margin:0 0 4px}p{color:#9fb0d6;margin:4px 0 14px}
+.r{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#17233b;margin:6px 0;align-items:center}
+.r b{font-weight:600}.r small{display:block;color:#8394bb;font-weight:400}
+.ok{color:#5be08a}.no{color:#ff6b6b}.wt{color:#f2c14e}
+button{width:100%;padding:14px;border:0;border-radius:14px;background:#f0a800;color:#2b1c00;font:700 16px system-ui;margin-top:12px}
+pre{white-space:pre-wrap;background:#0a111e;border-radius:12px;padding:12px;font-size:12px;color:#b9c6e6}</style></head><body>
+<h1>Diagnóstico de conexión</h1><p>Prueba qué servicios del juego se pueden abrir desde tu red. Dura unos 15 segundos.</p>
+<div id="L"></div><button id="go">Probar de nuevo</button><button id="cp" style="background:#2b3a5c;color:#fff">Copiar resultado</button><pre id="out"></pre>
+<script>
+const T=[
+['Este sitio (GitHub Pages)',location.origin+location.pathname.replace(/[^/]*$/,'')+'manifest.webmanifest'],
+['Librería (jsDelivr)','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js'],
+['Librería de respaldo (unpkg)','https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js'],
+['Fuentes (Google Fonts)','https://fonts.googleapis.com/css2?family=Lilita+One&display=swap'],
+['Fuentes (archivos gstatic)','https://fonts.gstatic.com/s/lilitaone/v15/i7dPIFZ9Zz-WBtRtedDbUEZ2RFq7AwU.woff2'],
+['Servidor del juego (Supabase)','https://agezfxgwxnomkffemgqm.supabase.co/auth/v1/health'],
+['Telegram WebApp','https://telegram.org/js/telegram-web-app.js'],
+['Anuncios (Adsgram)','https://sad.adsgram.ai/js/sad.min.js']];
+const L=document.getElementById('L'),out=document.getElementById('out');let res=[];
+const row=(n)=>{const d=document.createElement('div');d.className='r';d.innerHTML='<b>'+n+'<small>esperando…</small></b><span class=wt>…</span>';L.appendChild(d);return d};
+async function ping(url,ms=9000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms),t0=performance.now();
+ try{await fetch(url+(url.includes('?')?'&':'?')+'_='+Date.now(),{mode:'no-cors',cache:'no-store',signal:c.signal});clearTimeout(t);return{ok:true,ms:Math.round(performance.now()-t0)}}
+ catch(e){clearTimeout(t);return{ok:false,ms:Math.round(performance.now()-t0),why:c.signal.aborted?'sin respuesta (9 s)':'bloqueado o sin conexión'}}}
+async function speed(){const u=location.origin+location.pathname.replace(/[^/]*$/,'')+'media/mantenimiento_es.mp4?_='+Date.now(),t0=performance.now();
+ try{const r=await fetch(u,{cache:'no-store'});const b=await r.arrayBuffer();const s=(performance.now()-t0)/1000;return{mbps:(b.byteLength*8/1e6/s).toFixed(2),mb:(b.byteLength/1048576).toFixed(2),s:s.toFixed(1)}}catch(e){return null}}
+async function run(){L.innerHTML='';res=[];out.textContent='';
+ const cn=navigator.connection||{};const rows=T.map(t=>row(t[0]));
+ await Promise.all(T.map(async(t,i)=>{const r=await ping(t[1]);res[i]=r;const el=rows[i];
+  el.querySelector('span').className=r.ok?'ok':'no';el.querySelector('span').textContent=r.ok?'✓ '+r.ms+' ms':'✗';
+  el.querySelector('small').textContent=r.ok?(r.ms>2500?'responde, pero muy lento':'funciona'):r.why}));
+ const sp=await speed();
+ const head=`Base Rush diag · ${new Date().toISOString()}\nRed: ${cn.effectiveType||'?'} · bajada≈${cn.downlink||'?'} Mbps · rtt≈${cn.rtt||'?'} ms\nDescarga real (1 MB): ${sp?sp.mbps+' Mbps ('+sp.s+' s)':'falló'}\n`;
+ out.textContent=head+T.map((t,i)=>(res[i].ok?'OK  ':'FALLA ')+t[0]+(res[i].ok?' '+res[i].ms+'ms':' — '+res[i].why)).join('\n')}
+document.getElementById('go').onclick=run;
+document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);document.getElementById('cp').textContent='Copiado ✓'}catch(e){const r=document.createRange();r.selectNode(out);getSelection().removeAllRanges();getSelection().addRange(r)}};
+run();
+</script></body></html>
