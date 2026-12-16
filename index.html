@@ -585,7 +585,7 @@ var BRI=(function(){const S=(p,x)=>`<svg class="bri" viewBox="0 0 24 24" fill="n
 var BRFX=(function(){const d={spark:1,conf:1,amb:1,rip:1,shk:1,vib:1};try{const j=JSON.parse(localStorage.getItem('brfx')||'{}');for(const k in d)if(j[k]===0||j[k]===1)d[k]=j[k]}catch(e){}return d})();function brfxSave(){try{localStorage.setItem('brfx',JSON.stringify(BRFX))}catch(e){}}
 var brSlotOk=function(){return false},brSlotDot=function(){return false};
 
-const BUILD='v80';
+const BUILD='v81';
 const IMG_DIR='img/',IMGS={ranking:1};
 const ICO=(k,fb)=>IMGS[k]?`<img class=pic src="${IMG_DIR}${k}.png" alt="" draggable=false onerror="this.replaceWith(document.createTextNode('${fb}'))">`:fb;
 const OFFLINE=false;let N=50,TW=36,TH=25,OX=340,OY=84,VT=0,cv=document.getElementById('c'),g=cv.getContext('2d'),K='clanclash2';
@@ -1348,7 +1348,7 @@ async function boot(){ck('boot');try{if(OFFLINE){ONL=0;authEl.style.display='non
  if(!window.supabase||SUPABASE_URL.startsWith('PEGA'))return;
  ck('sb0');sb=window.supabase.createClient(SUPABASE_URL.replace(/\/(rest|auth)\/v1\/?$/,''),SUPABASE_ANON_KEY);try{sbHook()}catch(e){}
  ck('sbok');let ss=(await sb.auth.getSession()).data.session;ck('sess');
- if(ss){try{const gu=await Promise.race([sb.auth.getUser(),new Promise(r=>setTimeout(()=>r({timeout:1}),8000))]);if(!gu.timeout&&((gu.error&&(gu.error.status==401||gu.error.status==403||gu.error.status==404||/jwt|invalid|not found|expired|missing/i.test(gu.error.message||'')))||(!gu.error&&(!gu.data||!gu.data.user)))){try{await sb.auth.signOut()}catch(e){}try{localStorage.removeItem(K)}catch(e){}ss=null}}catch(e){}}
+ if(ss&&(()=>{try{const t=+localStorage.getItem('br_gu')||0;if(Date.now()-t<864e5)return false;localStorage.setItem('br_gu',String(Date.now()))}catch(e){}return true})()){try{const gu=await Promise.race([sb.auth.getUser(),new Promise(r=>setTimeout(()=>r({timeout:1}),8000))]);if(!gu.timeout&&((gu.error&&(gu.error.status==401||gu.error.status==403||gu.error.status==404||/jwt|invalid|not found|expired|missing/i.test(gu.error.message||'')))||(!gu.error&&(!gu.data||!gu.data.user)))){try{await sb.auth.signOut()}catch(e){}try{localStorage.removeItem(K)}catch(e){}ss=null}}catch(e){}}
  LDS.sess=1;
  if(ss&&!ss.user.is_anonymous)await enter(ss.user);else authEl.style.display='flex'}catch(e){console.error(e);ONL=0}}
 async function enter(u){try{
@@ -6034,9 +6034,9 @@ async function openRn(sub){rn.style.display='flex';rn.innerHTML='<div class="rc"
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-rn89]');if(t){e.stopPropagation();openRn()}},true);
 })();
 
-/* ===== v89: CHAT GLOBAL (salas es/en) ===== */
+/* ===== v89: CHAT (eliminado en v81) ===== */
 (function(){
-if(typeof OFFLINE!='undefined'&&OFFLINE)return;
+return;
 const $=id=>document.getElementById(id);
 const esc=t=>String(t==null?'':t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 let room='es';try{const r=localStorage.getItem('chroom');room=r||((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en')}catch(e){room=(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en'}
