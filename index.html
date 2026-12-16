@@ -585,7 +585,7 @@ var BRI=(function(){const S=(p,x)=>`<svg class="bri" viewBox="0 0 24 24" fill="n
 var BRFX=(function(){const d={spark:1,conf:1,amb:1,rip:1,shk:1,vib:1};try{const j=JSON.parse(localStorage.getItem('brfx')||'{}');for(const k in d)if(j[k]===0||j[k]===1)d[k]=j[k]}catch(e){}return d})();function brfxSave(){try{localStorage.setItem('brfx',JSON.stringify(BRFX))}catch(e){}}
 var brSlotOk=function(){return false},brSlotDot=function(){return false};
 
-const BUILD='v81';
+const BUILD='v82';
 const IMG_DIR='img/',IMGS={ranking:1};
 const ICO=(k,fb)=>IMGS[k]?`<img class=pic src="${IMG_DIR}${k}.png" alt="" draggable=false onerror="this.replaceWith(document.createTextNode('${fb}'))">`:fb;
 const OFFLINE=false;let N=50,TW=36,TH=25,OX=340,OY=84,VT=0,cv=document.getElementById('c'),g=cv.getContext('2d'),K='clanclash2';
@@ -4039,7 +4039,10 @@ const myHall=()=>Math.max(1,...(S&&S.b?S.b.filter(x=>x.t=='hall').map(x=>x.lv):[
 /* --- interceptar errores de mantenimiento / fin de beta en cualquier llamada al servidor --- */
 const LZ81=new Set(['profile_state','trn_state','clan_state','pass_state','pre_state','ref_me','pl_state','ad_state','events_state']);let LZI81=0,LZT81={};['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{LZI81=Date.now()},true));
 function lzGate81(o){return function(n,a,opt){if(LZ81.has(n)){const t=Date.now();if(t-LZI81<6000)LZT81[n]=t;else if(performance.now()<90000||(LZT81[n]&&t-LZT81[n]<600000))return Promise.resolve({data:null,error:{message:'diferido'}});else LZT81[n]=t}return o(n,a,opt)}}
-function sbHook(){if(!sb||sb._hk)return;sb._hk=1;const o=lzGate81(sb.rpc.bind(sb));sb.rpc=function(n,a,opt){const p=o(n,a,opt);return Promise.resolve(p).then(r=>{try{if(r&&r.error&&/MANTENIMIENTO|BETA_TERMINADA/.test(r.error.message||''))bgate(r.error.message)}catch(e){}return r})}}
+const QX82=/^(save_state|time_sync|find_match|_?gate|attack|end_|start_|battle|buy|claim|collect|upgrade|train|place|move|sell|donate|redeem|login|tg_|pw_)/;let QR82=0,QW82=[];
+function qGate82(o){const pump=()=>{while(QR82<2&&QW82.length){const j=QW82.shift();QR82++;j.f().then(j.ok,j.no).finally(()=>{QR82--;setTimeout(pump,120)})}};
+return function(n,a,opt){if(performance.now()>60000||QX82.test(n)||Date.now()-LZI81<3000)return o(n,a,opt);return new Promise((ok,no)=>{QW82.push({f:()=>Promise.resolve(o(n,a,opt)),ok,no});pump()})}}
+function sbHook(){if(!sb||sb._hk)return;sb._hk=1;const o=qGate82(lzGate81(sb.rpc.bind(sb)));sb.rpc=function(n,a,opt){const p=o(n,a,opt);return Promise.resolve(p).then(r=>{try{if(r&&r.error&&/MANTENIMIENTO|BETA_TERMINADA/.test(r.error.message||''))bgate(r.error.message)}catch(e){}return r})}}
 function bgate(m){let t='🛠️ Mantenimiento',x=String(m||'');if(/^BETA_TERMINADA/.test(x)){t='🏁 Beta terminada';x=x.replace(/^BETA_TERMINADA:\s*/,'')}else x=x.replace(/^MANTENIMIENTO:\s*/,'');
  let el=document.getElementById('bgate');if(!el){el=document.createElement('div');el.id='bgate';document.body.appendChild(el);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.bg=='re'){gstLoad(true)}else if(b.dataset.bg=='out'){el.style.display='none';logout()}else if(b.dataset.bg=='adm'){el.style.display='none'}})}
  el.innerHTML=`<div class=fc><h2>${t}</h2><p>${esc(x)}</p><div class=row><button data-bg=re>🔄 Reintentar</button>${ME?'<button data-bg=out>🚪 Cerrar sesión</button>':'<button data-bg=adm>🔑 Soy administrador</button>'}</div></div>`;el.style.display='flex'}
