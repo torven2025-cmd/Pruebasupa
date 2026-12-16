@@ -585,7 +585,7 @@ var BRI=(function(){const S=(p,x)=>`<svg class="bri" viewBox="0 0 24 24" fill="n
 var BRFX=(function(){const d={spark:1,conf:1,amb:1,rip:1,shk:1,vib:1};try{const j=JSON.parse(localStorage.getItem('brfx')||'{}');for(const k in d)if(j[k]===0||j[k]===1)d[k]=j[k]}catch(e){}return d})();function brfxSave(){try{localStorage.setItem('brfx',JSON.stringify(BRFX))}catch(e){}}
 var brSlotOk=function(){return false},brSlotDot=function(){return false};
 
-const BUILD='v82';
+const BUILD='v84';
 const IMG_DIR='img/',IMGS={ranking:1};
 const ICO=(k,fb)=>IMGS[k]?`<img class=pic src="${IMG_DIR}${k}.png" alt="" draggable=false onerror="this.replaceWith(document.createTextNode('${fb}'))">`:fb;
 const OFFLINE=false;let N=50,TW=36,TH=25,OX=340,OY=84,VT=0,cv=document.getElementById('c'),g=cv.getContext('2d'),K='clanclash2';
@@ -1209,7 +1209,7 @@ let DB=null,ME=null,USR=null,ONL=0,lastW='',lastT=0;const esc=s=>String(s).repla
 function sendRaid(id,lg,le,st,p){if(!DB)return;DB.collection('raids').add({def:id,att:ME,lg,le,st,p:Math.round(p*100),ts:Date.now()}).catch(()=>{})}
 async function findReal(){if(!DB)return;flash('Buscando rival…');try{const q=await DB.collection('bases').orderBy('tr','desc').limit(60).get(),c=q.docs.filter(d=>d.id!==ME&&(d.data().b||[]).length>3).sort((a,b)=>Math.abs(a.data().tr-S.tr)-Math.abs(b.data().tr-S.tr)).slice(0,6);if(!c.length)return note('Todavía no hay otros jugadores.<br>Invita a alguien y vuelve a intentarlo.');const d=c[Math.random()*c.length|0];closeMsg();startReal(d.id,d.data())}catch(e){note('Error de conexión')}}
 async function ranking(){if(!DB)return;try{const q=await DB.collection('bases').orderBy('tr','desc').limit(10).get();let ps={};try{ps=await USR.profiles(q.docs.map(d=>d.id))}catch(e){}note('<b>Ranking</b><br>'+q.docs.map((d,i)=>(i+1)+'. '+esc((ps[d.id]&&ps[d.id].name)||'Jugador')+(d.id===ME?' (tú)':'')+' · '+d.data().tr+' '+ICO('ranking','🏆')).join('<br>'))}catch(e){note('Error de conexión')}}
-function startReal0(id,d){const cn=cen81(d.b||[]),b0=(d.b||[]).filter(a=>TY[a[0]]).map(a=>mk(a[0],a[1]+cn[0],a[2]+cn[1],a[3]||1)),b=b0.filter(o=>!TY[o.t].trap),trp=b0.filter(o=>TY[o.t].trap);b.sort((p,q)=>(q.t=='hall')-(p.t=='hall'));if(!b.length||b[0].t!='hall')b.unshift(mk('hall',7,7,1));const wm={};b.forEach(w=>{if(w.t=='wall')wm[w.x+','+w.y]=w});const tr=trp.map(o=>({x:o.x+.5,y:o.y+.5,k:o.t,lv:o.lv||1}));E={N:50,b,wm,traps:tr,real:id,tot:b.filter(w=>w.t!='wall').length,lg:d.g||0,le:d.e||0};A={on:true,time:180,army:{...S.army},sp:{...S.sp},zones:[],qty:{},ord:{},tr:[],shots:[],fx:[],pend:[],sh:0};for(const k in S.army)S.army[k]=0;for(const k in S.sp)S.sp[k]=0;pick=Object.keys(TR).find(k=>A.army[k]);mode='a';sel=null;tab=null;ui()}
+function startReal0(id,d){const cn=cen81(d.b||[]),b0=(d.b||[]).filter(a=>TY[a[0]]).map(a=>mk(a[0],a[1]+cn[0],a[2]+cn[1],a[3]||1)),b=b0.filter(o=>!TY[o.t].trap),trp=b0.filter(o=>TY[o.t].trap);b.sort((p,q)=>(q.t=='hall')-(p.t=='hall'));if(!b.length||b[0].t!='hall')b.unshift(mk('hall',7,7,1));const wm={};b.forEach(w=>{if(w.t=='wall')wm[w.x+','+w.y]=w});const tr=trp.map(o=>({x:o.x+.5,y:o.y+.5,k:o.t,lv:o.lv||1}));E={N:50,cn,b,wm,traps:tr,real:id,tot:b.filter(w=>w.t!='wall').length,lg:d.g||0,le:d.e||0};A={on:true,time:180,army:{...S.army},sp:{...S.sp},zones:[],qty:{},ord:{},tr:[],shots:[],fx:[],pend:[],sh:0};for(const k in S.army)S.army[k]=0;for(const k in S.sp)S.sp[k]=0;pick=Object.keys(TR).find(k=>A.army[k]);mode='a';sel=null;tab=null;ui()}
 const SUPABASE_URL='https://agezfxgwxnomkffemgqm.supabase.co',SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFnZXpmeGd3eG5vbWtmZmVtZ3FtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyOTg5MjEsImV4cCI6MjEwNzg3NDkyMX0.X9AmQAapuJ91LkJJ0AwgciYThgxpz9WfuL7oJQb3WJg';
 let sb=null,gr=0;
 
@@ -1235,8 +1235,8 @@ async function findReal(){if(!sb)return;flash('Buscando rival…');try{
  if(r.error||!r.data||!r.data.id)return note('Todavía no hay rivales disponibles (o tienen escudo).');
  closeMsg();startReal(r.data.id,{b:r.data.base,g:r.data.gold,e:r.data.elixir})}catch(e){note('Error de conexión')}}
 async function sendRaid(id,dep,sur){if(!sb)return;try{
- const dmg=[];for(const b of E.b){if(b.t=='wall')continue;const fr=b.hp<=0?100:Math.round(100*(1-b.hp/b.max));if(fr>0)dmg.push([b.t,b.x,b.y,Math.min(100,fr)])}
- const broken=E.b.filter(b=>b.hp<=0).sort((a,c)=>(a.t=='wall')-(c.t=='wall')).map(b=>[b.t,b.x,b.y]).slice(0,600),cp=A.cap0||campCap();
+ const dmg=[];for(const b of E.b){if(b.t=='wall')continue;const fr=b.hp<=0?100:Math.round(100*(1-b.hp/b.max));if(fr>0)dmg.push([b.t,b.x-((E.cn||[0,0])[0]),b.y-((E.cn||[0,0])[1]),Math.min(100,fr)])}
+ const broken=E.b.filter(b=>b.hp<=0).sort((a,c)=>(a.t=='wall')-(c.t=='wall')).map(b=>[b.t,b.x-((E.cn||[0,0])[0]),b.y-((E.cn||[0,0])[1])]).slice(0,600),cp=A.cap0||campCap();
  const tro={};for(const t of A.tr)tro[t.k]=(tro[t.k]||0)+1;let rep=null;try{if(REC&&REC.id==id){rep={v:BUILD,b:REC.b,army:REC.army,sp:REC.sp,th:REC.th,seed:REC.seed,ev:REC.ev,end:A.tk|0};if(JSON.stringify(rep).length>400000)rep=null}}catch(e){rep=null}
  const base={p_defender:id,p_dmg:dmg.slice(0,700),p_dep:dep,p_cap:cp,p_broken:broken,p_sur:!!sur};
  let r=await sb.rpc('submit_raid',{...base,p_troops:tro,p_replay:rep,p_revenge:A.rev||null});
@@ -3523,7 +3523,7 @@ function startAttack(){startAttack0();if(!E||E.real)return;
  for(const b of bs){if(b.t=='mine')E.sh.push({b,g:Math.floor((120+L*45+R()*60)*f),e:0});else if(b.t=='pump')E.sh.push({b,g:0,e:Math.floor((120+L*40+R()*60)*f)})}
  A.cap0=campCap()}
 function startReal(id,d){startReal0(id,d);if(!E||E.real!=id)return;const L=d.loot;E.sh=[];E.f=L?L.f:1;
- if(L)for(const r of L.sh){const b=E.b.find(o=>o.t==r[0]&&o.x==r[1]&&o.y==r[2]);if(b&&(r[3]||r[4]))E.sh.push({b,g:r[3],e:r[4]})}
+ if(L)for(const r of L.sh){const b=E.b.find(o=>o.t==r[0]&&o.x==r[1]+(E.cn||[0,0])[0]&&o.y==r[2]+(E.cn||[0,0])[1]);if(b&&(r[3]||r[4]))E.sh.push({b,g:r[3],e:r[4]})}
  E.offer=d.offer;A.cap0=campCap()}
 const scoutRep0=scoutRep;
 scoutRep=function(d){let h=scoutRep0(d);const L=d.loot;if(L){let g=0,e=0;for(const r of L.sh){g+=r[3];e+=r[4]}
@@ -6683,7 +6683,7 @@ let focus=null;
 const RT=[{id:'r1',pct:25,per:200,n:['Montón de oro','Frasco de elixir']},{id:'r2',pct:50,per:230,n:['Saco de oro','Barril de elixir']},{id:'r3',pct:100,per:270,n:['Cofre de oro','Tanque de elixir']}];
 let RB={bonus:0,label:null},RBT=0;
 async function resBonus(){if(Date.now()-RBT<45000)return;RBT=Date.now();try{const r=await sb.rpc('res_promo');if(!r.error&&r.data)RB=r.data}catch(e){}}
-function resInfo(kind,t){const c=kind=='g'?cap.g():cap.e(),have=kind=='g'?S.g:S.e,base=Math.floor(c*t.pct/100/100)*100||Math.floor(c*t.pct/100),withB=base+Math.floor(base*(RB.bonus|0)/100),free=Math.max(0,Math.floor(c-have)),got=Math.min(withB,free),cost=Math.max(1,Math.ceil(Math.ceil(base/t.per)*(got/Math.max(1,withB))));return{base,withB,free,got,cost}}
+function resInfo(kind,t){const c=kind=='g'?cap.g():cap.e(),have=kind=='g'?S.g:S.e,base=Math.floor(c*t.pct/100/100)*100||Math.floor(c*t.pct/100),withB=base+Math.floor(base*(RB.bonus|0)/100),free=Math.max(0,Math.floor(c-have)),got=Math.min(withB,free),full=Math.ceil(base/t.per),cost=full;if(got<withB){const gb=got*base/Math.max(1,withB);let best=null;for(const s2 of RT){if(s2.pct>=t.pct)continue;const bs=Math.floor(c*s2.pct/100/100)*100||Math.floor(c*s2.pct/100);if(bs<=gb){const v=Math.ceil(bs/s2.per)+Math.ceil((gb-bs)/t.per);if(best==null||v>best)best=v}}cost=Math.min(full,Math.max(1,best==null?Math.ceil(gb/t.per):best))}return{base,withB,free,got,cost}}
 function resCard(kind,t,i){const x=resInfo(kind,t),full=x.free<1,ic=kind=='g'?BRI.g:BRI.e;
  return `<div class="t90c" data-rs="${kind}${t.id}">${RB.bonus>0?`<div class="bn">+${RB.bonus}%</div>`:''}<div class="nm">${esc(t.n[kind=='g'?0:1])}</div><div class="ic">${ic}</div><div class="q">${RB.bonus>0&&x.got>=x.withB?`<s>${fmtN(x.base)}</s>`:''}<span>${fmtN(x.got>0?x.got:x.withB)}</span></div>${!full&&x.got<x.withB?'<div class="cl">Lo que cabe</div>':''}<div class="pr" style="${full?'opacity:.45':''}">${full?'Almacén lleno':(typeof BRI!='undefined'?BRI.gm:'💎')+' '+fmtN(x.cost)}</div></div>`}
 async function buyRes(code){const kind=code[0],t=RT.find(x=>x.id==code.slice(1));if(!t)return;const x=resInfo(kind,t);
@@ -7072,7 +7072,7 @@ const endA93=endAttack;endAttack=function(sur){
 const sendRaid0=sendRaid;sendRaid=async function(id,dep,sur){
  if(!(E&&E.war))return sendRaid0.apply(this,arguments);
  const w=E.war;try{
-  const dmg=[];for(const b of E.b){if(b.t=='wall')continue;const fr=b.hp<=0?100:Math.round(100*(1-b.hp/b.max));if(fr>0)dmg.push([b.t,b.x,b.y,Math.min(100,fr)])}
+  const dmg=[];for(const b of E.b){if(b.t=='wall')continue;const fr=b.hp<=0?100:Math.round(100*(1-b.hp/b.max));if(fr>0)dmg.push([b.t,b.x-((E.cn||[0,0])[0]),b.y-((E.cn||[0,0])[1]),Math.min(100,fr)])}
   const tro={};for(const t of A.tr)tro[t.k]=(tro[t.k]||0)+1;
   const r=await sb.rpc('clan_war_attack',{p_slot:w.slot,p_dmg:dmg,p_dep:Math.max(1,dep|0),p_troops:tro});
   if(r.error)return{err:r.error.message};
@@ -10029,7 +10029,7 @@ const P=window.PERK=window.PERK||{pass:false,raids_used:0,raids_max:20,name_colo
 setInterval(()=>{try{if(!P.pass||mode!='v'||!S||!S.b)return;let n=0;for(const b of S.b){if(b.ruin&&!b.nb&&!(b.up>0&&b.rpr&&0)){b.ruin=0;b.rpr=0;if(b.up>0&&!b.nb)b.up=0;b.max=mhp(b);b.hp=b.max;n++}}if(n){try{save()}catch(e){}}}catch(e){}},1500);
 /* límite diario de asaltos */
 const sr0=startReal0;
-startReal0=function(id,d){if(P.pass!==undefined&&P.raids_used>=P.raids_max){try{toast80('Llegaste al límite de '+P.raids_max+' asaltos de hoy'+(P.pass?'':'. Con el pase premium tienes +10 al día'))}catch(e){}return}
+startReal0=function(id,d){if(!/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(String(id)))return sr0.apply(this,arguments);if(P.pass!==undefined&&P.raids_used>=P.raids_max){try{toast80('Llegaste al límite de '+P.raids_max+' asaltos de hoy'+(P.pass?'':'. Con el pase premium tienes +10 al día'))}catch(e){}return}
  P.raids_used++;setTimeout(()=>{try{perkRefresh()}catch(e){}},60000);return sr0.apply(this,arguments)};
 })();
 
