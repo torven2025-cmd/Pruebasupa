@@ -585,7 +585,7 @@ var BRI=(function(){const S=(p,x)=>`<svg class="bri" viewBox="0 0 24 24" fill="n
 var BRFX=(function(){const d={spark:1,conf:1,amb:1,rip:1,shk:1,vib:1};try{const j=JSON.parse(localStorage.getItem('brfx')||'{}');for(const k in d)if(j[k]===0||j[k]===1)d[k]=j[k]}catch(e){}return d})();function brfxSave(){try{localStorage.setItem('brfx',JSON.stringify(BRFX))}catch(e){}}
 var brSlotOk=function(){return false},brSlotDot=function(){return false};
 
-const BUILD='v85';
+const BUILD='v86';
 const IMG_DIR='img/',IMGS={ranking:1};
 const ICO=(k,fb)=>IMGS[k]?`<img class=pic src="${IMG_DIR}${k}.png" alt="" draggable=false onerror="this.replaceWith(document.createTextNode('${fb}'))">`:fb;
 const OFFLINE=false;let N=50,TW=36,TH=25,OX=340,OY=84,VT=0,cv=document.getElementById('c'),g=cv.getContext('2d'),K='clanclash2';
@@ -4063,16 +4063,16 @@ async function findReal(){if(!sb||OFFLINE)return;
  if(typeof used=='function'&&!(used(S.army)||S.army.king)){MM.on=1;MM.cur=null;MM.load=0;MM.msg='Necesitas tropas para atacar. Entrena tu ejército primero.';MM.paid=0;mmDraw();return}
  const c=mmCost();if((S.g|0)<c){MM.on=1;MM.cur=null;MM.load=0;MM.msg='Necesitas '+c+' 🪙 para buscar una batalla.';MM.paid=0;mmDraw();return}
  S.g-=c;save();MM={on:1,seen:[],cur:null,load:1,msg:'',cost:c,paid:c,warn:0};mmDraw();mmNext()}
-async function mmNext(){if(!sb)return;MM.load=1;MM.cur=null;MM.msg='';mmDraw();
+async function mmNext(){if(!sb)return;MM.load=1;MM.cur=null;MM.msg='';MM.prac=0;mmDraw();
  try{const r=await sb.rpc(window.__MMODE=='norm'?'find_match_n':'find_match',{p_seen:MM.seen});MM.load=0;
   if(r.error){MM.msg=/Demasiadas/.test(r.error.message||'')?'Has buscado demasiado rápido. Espera un momento.':(/MANTENIMIENTO|BETA_TERMINADA/.test(r.error.message||'')?'':(r.error.message||'Error de conexión'));if(MM.paid&&!MM.seen.length){S.g=Math.min(cap.g(),S.g+MM.paid);MM.paid=0;save()}mmDraw();return}
-  if(!r.data){MM.msg=MM.seen.length?'No hay más rivales disponibles por ahora. Inténtalo de nuevo en unos minutos.':'No hay rivales disponibles ahora mismo. Se te devolvió el oro de la búsqueda.';if(MM.paid&&!MM.seen.length){S.g=Math.min(cap.g(),S.g+MM.paid);MM.paid=0;save()}mmDraw();return}
+  if(!r.data){MM.prac=1;MM.msg=MM.seen.length?'No hay más rivales disponibles por ahora. Inténtalo de nuevo en unos minutos.':'No hay rivales disponibles ahora mismo. Se te devolvió el oro de la búsqueda.';if(MM.paid&&!MM.seen.length){S.g=Math.min(cap.g(),S.g+MM.paid);MM.paid=0;save()}mmDraw();return}
   MM.cur=r.data;MM.seen.push(r.data.id);mmDraw()}catch(e){MM.load=0;MM.msg='Error de conexión';mmDraw()}}
 function mmDraw(){let el=document.getElementById('mmX');if(!el){el=document.createElement('div');el.id='mmX';document.body.appendChild(el);el.addEventListener('click',mmClick)}
  if(!MM.on){el.style.display='none';return}
  const d=MM.cur,sh=(S.shield||0)>TNOW();let h;
  if(MM.load)h=`<div class=mt>🔍 Buscando rival…</div><div class=ml>Comparando trofeos y nivel de ayuntamiento</div><div class=mb><button class=atk data-mm=close>✕ Cancelar</button></div>`;
- else if(!d)h=`<div class=mt>⚔ Batalla</div><div class=ml>${esc(MM.msg||'')}</div><div class=mb><button data-mm=close>Cerrar</button>${MM.seen.length?'<button class=okb data-mm=next>🔄 Reintentar</button>':''}</div>`;
+ else if(!d)h=`<div class=mt>⚔ Batalla</div><div class=ml>${esc(MM.msg||'')}</div><div class=mb><button data-mm=close>Cerrar</button>${MM.seen.length?'<button class=okb data-mm=next>🔄 Reintentar</button>':''}${MM.prac?'<button class=okb data-mm=prac>🏕️ Aldea de práctica'+(window.__MMODE=='norm'?'':' (−60% trofeos)')+'</button>':''}</div>`;
  else{const lg=leagueOf(d.trophies),of=d.offer||[0,0,0,0],lo=(d.loot&&d.loot.f)||1;
   h=`<div class=mt>⚔ ¡Rival encontrado!</div><div class=mn>${esc(d.name||'Jugador')}</div><div class=ml>${lg[2]} ${lg[1]} · ${d.trophies} ${ICO('ranking','🏆')} · Ayuntamiento nv ${d.hall||1}</div>
   <div class=mg><div>🪙 ${d.gold|0}<small>Oro disponible</small></div><div>💧 ${d.elixir|0}<small>Elixir disponible</small></div><div>🏆 +${of[2]}<small>3 estrellas</small></div><div>🏆 −${of[3]}<small>Si pierdes</small></div></div>
@@ -4083,6 +4083,7 @@ function mmDraw(){let el=document.getElementById('mmX');if(!el){el=document.crea
 function mmClick(e){const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.mm;
  if(a=='close'){MM.on=0;mmDraw();return}
  if(a=='next'){mmNext();return}
+ if(a=='prac'){try{pracGo82()}catch(e){}return}
  if(a=='go'&&MM.cur){const sh=(S.shield||0)>TNOW();if(sh&&!MM.warn){MM.warn=1;mmDraw();setTimeout(()=>{MM.warn=0;try{if(MM.on)mmDraw()}catch(e){}},4000);return}
   const d=MM.cur;MM.on=0;mmDraw();startReal(d.id,{b:d.base,g:d.gold,e:d.elixir,loot:d.loot,offer:d.offer})}}
 /* ranking por función (players ya no es legible) */
@@ -11424,4 +11425,21 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 setTimeout(()=>{try{if(!D||!live()||open||mode!='v'||!tutOk())return;const td=new Date().toISOString().slice(0,10);if(lsg('pre96_seen')==td)return;if(document.querySelector('#st89[style*="flex"],#rf95[style*="flex"]'))return;tab=(D.claim&&D.claim.length)?0:(D.ci_done?0:2);openIt()}catch(_){}},9000);
 })();
 
+
+/* ===== v86: aldea de práctica cuando no hay rivales (competitiva: 60% menos trofeos) ===== */
+(function(){
+window.PRAC82={on:0,mode:'comp'};
+window.pracGo82=async function(){
+ const mode=window.__MMODE=='norm'?'norm':'comp';
+ if(!(used(S.army)||S.army.king)){MM.msg='Necesitas tropas para atacar. Entrena tu ejército primero.';mmDraw();return}
+ try{const r=await sb.rpc('practice_start',{p_mode:mode});if(r.error){MM.msg=r.error.message||'Error de conexión';mmDraw();return}}catch(e){MM.msg='Error de conexión';mmDraw();return}
+ PRAC82.on=1;PRAC82.mode=mode;MM.on=0;mmDraw();
+ startNpc(Math.max(0,Math.min(9,(typeof myHall=='function'?myHall():1)-1)),'Aldea de práctica');
+ let n=0;const iv=setInterval(()=>{try{if(E&&E.npc&&E.nm=='Aldea de práctica'&&!E.prac){E.prac=PRAC82.mode;E.lg=0;E.le=0;E.sh=[];PRAC82.on=0;clearInterval(iv)}}catch(e){}if(++n>80){PRAC82.on=0;clearInterval(iv)}},100)};
+const ea0=endAttack;endAttack=function(sur){let pr=null,st3=0;try{if(mode=='a'&&A&&A.on&&E&&E.prac){pr=E.prac;st3=stars()}}catch(e){}
+ const r=ea0.apply(this,arguments);
+ if(pr){(async()=>{try{const x=await sb.rpc('practice_result',{p_stars:st3});const d=x&&x.data;if(d&&d.ok){S.tr=d.trophies;try{save();ui()}catch(e){}
+  toast80(d.gain>0?'🏕️ Práctica: +'+d.gain+' 🏆':(d.mode=='comp'?(d.stars>0?'🏕️ Práctica: ya alcanzaste el límite diario de trofeos':'🏕️ Práctica: sin estrellas, sin trofeos'):'🏕️ Práctica: sin trofeos en batalla normal'))}}catch(e){}})()}
+ return r};
+})();
 </script></body></html>
