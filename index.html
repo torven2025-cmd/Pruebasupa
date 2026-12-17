@@ -585,7 +585,7 @@ var BRI=(function(){const S=(p,x)=>`<svg class="bri" viewBox="0 0 24 24" fill="n
 var BRFX=(function(){const d={spark:1,conf:1,amb:1,rip:1,shk:1,vib:1};try{const j=JSON.parse(localStorage.getItem('brfx')||'{}');for(const k in d)if(j[k]===0||j[k]===1)d[k]=j[k]}catch(e){}return d})();function brfxSave(){try{localStorage.setItem('brfx',JSON.stringify(BRFX))}catch(e){}}
 var brSlotOk=function(){return false},brSlotDot=function(){return false};
 
-const BUILD='v91';
+const BUILD='v93';
 const IMG_DIR='img/',IMGS={ranking:1};
 const ICO=(k,fb)=>IMGS[k]?`<img class=pic src="${IMG_DIR}${k}.png" alt="" draggable=false onerror="this.replaceWith(document.createTextNode('${fb}'))">`:fb;
 const OFFLINE=false;let N=50,TW=36,TH=25,OX=340,OY=84,VT=0,cv=document.getElementById('c'),g=cv.getContext('2d'),K='clanclash2';
@@ -3682,7 +3682,7 @@ function btlMain(){const off=OFFLINE||!ONL,can=used(S.army)||S.army.king,rv=rvLe
  const tabs=`<div class=btabs><button class="bt${BTL.tab=='solo'?' on':''}" data-bt=solo>Un jugador</button><button class="bt${BTL.tab=='multi'?' on':''}${off?' dis':''}" data-bt=multi>Multijugador</button></div>`;
  let body;
  if(BTL.tab=='solo')body=`<div class=bcards style="grid-template-columns:1fr"><div class=bcard><div class=bart>🏕️</div><div class=bti>Aldea de práctica</div><div class=bds>Ataca una aldea generada para entrenar tus tropas. No afecta a tus trofeos.</div><button class="db atk btl big" data-bgo=solo ${can?'':'disabled'}>Atacar</button>${can?'':'<div class=bwarn>Entrena tropas primero</div>'}</div></div><div class=bfoot><button class="db bsec" data-bea=1>🪖 Editar ejército</button></div>`;
- else body=`<div class=bcards><div class=bcard><button class=bi data-bi=1>i</button><div class=bart>⚔️</div><div class=bti>Batalla</div><div class=bds>${CSON()?'Rival por Ayuntamiento. Botín al '+Math.round((CS.norm_loot||.5)*100)+'%. Sin trofeos y sin escudos. Hoy: '+(window.PERK?window.PERK.raids_used:0)+'/'+(window.PERK?window.PERK.raids_max:20)+'.':'Busca un rival real, roba su botín y gana trofeos.'}</div><button class="db atk btl big" data-bgo=multi ${ONL&&can?'':'disabled'}>Buscar batalla</button>${can?'':'<div class=bwarn>Entrena tropas primero</div>'}${rv?`<div class=brv>🔥 ¡Venganza disponible${RVS.n>1?' ('+RVS.n+')':''}! <button class="db bsm rvb" data-bh=1>Ver</button></div>`:''}</div>${CSON()?`<div class=bcard><div class=bart>🏆</div><div class=bti>Batalla competitiva</div><div class=bds>Juega la liga: rival por trofeos, botín completo + bonificación de liga. Tu escudo te protege. Quedan ${CS.left}/${CS.quota} hoy.</div><button class="db atk btl big" data-bgo=comp ${ONL&&can&&CS.left>0?'':'disabled'}>Buscar competitiva</button>${can?'':'<div class=bwarn>Entrena tropas primero</div>'}${CS.left>0?'':'<div class=bwarn>Sin ataques hoy · vuelve mañana</div>'}</div>`:'<div class="bcard lockc"><div class=bart>🔒</div><div class=bti>Batalla competitiva</div><div class=bds>En desarrollo</div></div>'}</div><div class=bfoot><button class="db bsec" data-bea=1>🪖 Editar ejército</button><button class="db bhist${rv?' rv':''}" data-bh=1><i>⚔️📜</i></button></div>`;
+ else body=`<div class=bcards><div class=bcard><button class=bi data-bi=1>i</button><div class=bart>⚔️</div><div class=bti>Batalla</div><div class=bds>${CSON()?'Rival por Ayuntamiento. Botín al '+Math.round((CS.norm_loot||.5)*100)+'%. Sin trofeos y sin escudos. Hoy: '+(window.PERK?window.PERK.raids_used:0)+'/'+(window.PERK?window.PERK.raids_max:5)+'.':'Busca un rival real, roba su botín y gana trofeos.'}</div><button class="db atk btl big" data-bgo=multi ${ONL&&can?'':'disabled'}>Buscar batalla</button>${can?'':'<div class=bwarn>Entrena tropas primero</div>'}${rv?`<div class=brv>🔥 ¡Venganza disponible${RVS.n>1?' ('+RVS.n+')':''}! <button class="db bsm rvb" data-bh=1>Ver</button></div>`:''}</div>${CSON()?`<div class=bcard><div class=bart>🏆</div><div class=bti>Batalla competitiva</div><div class=bds>Juega la liga: rival por trofeos, botín completo + bonificación de liga. Tu escudo te protege. Quedan ${CS.left}/${CS.quota} hoy.</div><button class="db atk btl big" data-bgo=comp ${ONL&&can&&CS.left>0?'':'disabled'}>Buscar competitiva</button>${can?'':'<div class=bwarn>Entrena tropas primero</div>'}${CS.left>0?'':'<div class=bwarn>Sin ataques hoy · vuelve mañana</div>'}</div>`:'<div class="bcard lockc"><div class=bart>🔒</div><div class=bti>Batalla competitiva</div><div class=bds>En desarrollo</div></div>'}</div><div class=bfoot><button class="db bsec" data-bea=1>🪖 Editar ejército</button><button class="db bhist${rv?' rv':''}" data-bh=1><i>⚔️📜</i></button></div>`;
  const er=performance.now()-(BTL.errT||-1e9)<3500?'<div class=berr>⚠️ No tienes un cuartel. Construye uno para entrenar tropas.</div>':'';
  return `<div class=bw><div class=bh>${tabs}<button class=bx data-bx=1>✕</button></div><div class=bsc>${body}${er}</div></div>`}
 function btlEntry(x,kind){const ex=(performance.now()-(BTL.tt[kind]||0))/1000,age=(x.age||0)+ex;
@@ -6692,7 +6692,7 @@ let focus=null;
 const RT=[{id:'r1',pct:25,per:200,n:['Montón de oro','Frasco de elixir']},{id:'r2',pct:50,per:230,n:['Saco de oro','Barril de elixir']},{id:'r3',pct:100,per:270,n:['Cofre de oro','Tanque de elixir']}];
 let RB={bonus:0,label:null},RBT=0;
 async function resBonus(){if(Date.now()-RBT<45000)return;RBT=Date.now();try{const r=await sb.rpc('res_promo');if(!r.error&&r.data)RB=r.data}catch(e){}}
-function resInfo(kind,t){const c=kind=='g'?cap.g():cap.e(),have=kind=='g'?S.g:S.e,base=Math.floor(c*t.pct/100/100)*100||Math.floor(c*t.pct/100),withB=base+Math.floor(base*(RB.bonus|0)/100),free=Math.max(0,Math.floor(c-have)),got=Math.min(withB,free),full=Math.ceil(base/t.per),cost=full;if(got<withB){const gb=got*base/Math.max(1,withB);let best=null;for(const s2 of RT){if(s2.pct>=t.pct)continue;const bs=Math.floor(c*s2.pct/100/100)*100||Math.floor(c*s2.pct/100);if(bs<=gb){const v=Math.ceil(bs/s2.per)+Math.ceil((gb-bs)/t.per);if(best==null||v>best)best=v}}cost=Math.min(full,Math.max(1,best==null?Math.ceil(gb/t.per):best))}return{base,withB,free,got,cost}}
+function resInfo(kind,t){const c=kind=='g'?cap.g():cap.e(),have=kind=='g'?S.g:S.e,base=Math.floor(c*t.pct/100/100)*100||Math.floor(c*t.pct/100),withB=base+Math.floor(base*(RB.bonus|0)/100),free=Math.max(0,Math.floor(c-have)),got=Math.min(withB,free),full=Math.ceil(base/t.per);let cost=full;if(got<withB){const gb=got*base/Math.max(1,withB);let best=null;for(const s2 of RT){if(s2.pct>=t.pct)continue;const bs=Math.floor(c*s2.pct/100/100)*100||Math.floor(c*s2.pct/100);if(bs<=gb){const v=Math.ceil(bs/s2.per)+Math.ceil((gb-bs)/t.per);if(best==null||v>best)best=v}}cost=Math.min(full,Math.max(1,best==null?Math.ceil(gb/t.per):best))}return{base,withB,free,got,cost}}
 function resCard(kind,t,i){const x=resInfo(kind,t),full=x.free<1,ic=kind=='g'?BRI.g:BRI.e;
  return `<div class="t90c" data-rs="${kind}${t.id}">${RB.bonus>0?`<div class="bn">+${RB.bonus}%</div>`:''}<div class="nm">${esc(t.n[kind=='g'?0:1])}</div><div class="ic">${ic}</div><div class="q">${RB.bonus>0&&x.got>=x.withB?`<s>${fmtN(x.base)}</s>`:''}<span>${fmtN(x.got>0?x.got:x.withB)}</span></div>${!full&&x.got<x.withB?'<div class="cl">Lo que cabe</div>':''}<div class="pr" style="${full?'opacity:.45':''}">${full?'Almacén lleno':(typeof BRI!='undefined'?BRI.gm:'💎')+' '+fmtN(x.cost)}</div></div>`}
 async function buyRes(code){const kind=code[0],t=RT.find(x=>x.id==code.slice(1));if(!t)return;const x=resInfo(kind,t);
@@ -6703,10 +6703,15 @@ async function buyRes(code){const kind=code[0],t=RT.find(x=>x.id==code.slice(1))
  try{save();ui()}catch(e){}try{snd(520)}catch(e){}try{note('+'+fmtN(x.got)+(kind=='g'?' oro':' elixir'))}catch(e){}
  const h=hub();const tb=h&&h.querySelector('.tb [data-t=r]');if(tb)tb.click()}
 async function fillRes(h,bd){bd.classList.add('t90');
- if(onlOK())await resBonus();
- const cur=h.querySelector('.tb [data-t].on');if(!cur||cur.dataset.t!='r')return;
- let tok='';if(onlOK()){try{const d=await shop();tok=d.packs.filter(p=>p.kind=='tokens').map(cardHTML).join('')}catch(e){}}
- bd.innerHTML=`<div class="t90h">Oro</div><div class="t90g3">${RT.map((t,i)=>resCard('g',t,i)).join('')}</div><div class="t90h">Elixir</div><div class="t90g3">${RT.map((t,i)=>resCard('e',t,i)).join('')}</div>${tok?`<div class="t90h">Tokens de mejora</div><div class="t90g2">${tok}</div><div class="t90n">Los tokens se pagan con GRAM (TON).</div>`:''}`}
+ const grid=tok=>{try{return `<div class="t90h">Oro</div><div class="t90g3">${RT.map((t,i)=>resCard('g',t,i)).join('')}</div><div class="t90h">Elixir</div><div class="t90g3">${RT.map((t,i)=>resCard('e',t,i)).join('')}</div>${tok?`<div class="t90h">Tokens de mejora</div><div class="t90g2">${tok}</div><div class="t90n">Los tokens se pagan con GRAM (TON).</div>`:''}`}catch(e){return '<div class="t90n">No se pudo cargar la tienda de recursos. Cierra y vuelve a abrir.</div>'}};
+ const still=()=>{const c=h.querySelector('.tb [data-t].on');return !!c&&c.dataset.t=='r'};
+ bd.innerHTML=grid('');
+ const tmo=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('t')),ms))]);
+ if(!onlOK())return;
+ try{const b0=RB.bonus,l0=RB.label;await tmo(resBonus(),4000);if(still()&&(RB.bonus!==b0||RB.label!==l0))bd.innerHTML=grid('')}catch(e){}
+ if(!still())return;
+ let tok='';try{const d=await tmo(shop(),6000);tok=d.packs.filter(p=>p.kind=='tokens').map(cardHTML).join('')}catch(e){}
+ if(tok&&still())bd.innerHTML=grid(tok)}
 const onlOK=()=>on();
 
 async function fill(){
@@ -7538,13 +7543,13 @@ function psPv91(){PS91.raf=0;if(ps91.style.display!='block'||PS91.tab!='s')retur
  c.clearRect(0,0,cv.width,cv.height);c.save();c.translate(cv.width/2,cv.height*.86);if(mir)c.scale(-1,1);c.imageSmoothingQuality='high';
  c.drawImage(im,fi*a.cw,row*a.ch,a.cw,a.ch,-a.ax*sc,-a.ay*sc,a.cw*sc,a.ch*sc);c.restore();
  try{if(K3.fx.k_crystal)K3.fx.k_crystal({ao:0},cv.width/2,cv.height*.86,a.hs*sc,now,c)}catch(e){}}
-window.PERK=window.PERK||{pass:false,raids_used:0,raids_max:20,name_color:null};
+window.PERK=window.PERK||{pass:false,raids_used:0,raids_max:5,name_color:null};
 window.PERK_free=()=>!!window.PERK.pass;
 window.perkRefresh=async function(){try{if(typeof sb=='undefined'||!sb||typeof ME=='undefined'||!ME)return;const r=await sb.rpc('perk_state');if(!r.error&&r.data)Object.assign(window.PERK,r.data)}catch(e){}};
 setInterval(()=>window.perkRefresh(),300000);setTimeout(()=>window.perkRefresh(),4000);
 function psPerks(){const P=window.PERK,on=!!P.pass,li=(i,t,x)=>'<div class=m style="opacity:'+(on?1:.65)+'"><div class=ro><span>'+i+' '+t+'</span><span>'+(on?'✓':'🔒')+'</span></div><div style="font-size:12px;opacity:.85;margin-top:3px">'+x+'</div></div>';
  let h='<div class=m><div class=ro><span>Ventajas del pase premium</span><span>'+(on?'Activas':'Inactivas')+'</span></div><div style="font-size:12px;opacity:.85;margin-top:3px">Duran toda la temporada del pase (30 días) o hasta que termine.</div></div>';
- h+=li('⚡','Tropas y hechizos gratis e instantáneos','No gastan elixir y se preparan al instante.')+li('🛡','Aldea sin reparaciones','Lo destruido se reconstruye solo y el escudo tras un ataque dura el doble.')+li('⚔','+10 batallas normales al día','Batallas normales de hoy: '+P.raids_used+' / '+P.raids_max+' (la competitiva tiene su propio cupo). Sin el pase el máximo es 20.')+li('✨','Mensajes con borde dorado','Tus mensajes del chat salen con un marco dorado para que todos los vean.');
+ h+=li('⚡','Tropas y hechizos gratis e instantáneos','No gastan elixir y se preparan al instante.')+li('🛡','Aldea sin reparaciones','Lo destruido se reconstruye solo y el escudo tras un ataque dura el doble.')+li('⚔','+10 ataques competitivos al día','Con el pase tienes 18 competitivas al día en lugar de 8. Batallas normales de hoy: '+P.raids_used+' / '+P.raids_max+'.')+li('✨','Mensajes con borde dorado','Tus mensajes del chat salen con un marco dorado para que todos los vean.');
  h+=li('💎','Nombre Cristal permanente','Recompensa del nivel 20 del pase premium. Es tuyo para siempre: equípalo en Perfil → Personalizar → Nombres.');
  return h}
 async function perkColor(c){try{c=(c||'').toLowerCase();if(c){const n=parseInt(c.slice(1),16),R=n>>16,G=(n>>8)&255,B=n&255;if(R*.299+G*.587+B*.114<70){toast91('Ese color es muy oscuro, elige uno más claro');return}}const r=await sb.rpc('set_name_color',{p_c:c});if(r.error)throw r.error;window.PERK.name_color=r.data.name_color;toast91(c?'Color guardado':'Color quitado');psDraw91()}catch(e){toast91(((e&&e.message)||'No se pudo').replace(/^.*?:\s*/,'').slice(0,80))}}
@@ -10033,14 +10038,14 @@ const sOld=statsOf;window.statsOf=statsOf=function(b){const R=sOld(b),nx=b.lv<lc
 
 /* ===== v111: ventajas del pase (cliente) ===== */
 (function(){
-const P=window.PERK=window.PERK||{pass:false,raids_used:0,raids_max:20,name_color:null};
+const P=window.PERK=window.PERK||{pass:false,raids_used:0,raids_max:5,name_color:null};
 /* aldea sin reparaciones: reconstrucción automática */
 setInterval(()=>{try{if(!P.pass||mode!='v'||!S||!S.b)return;let n=0;for(const b of S.b){if(b.ruin&&!b.nb&&!(b.up>0&&b.rpr&&0)){b.ruin=0;b.rpr=0;if(b.up>0&&!b.nb)b.up=0;b.max=mhp(b);b.hp=b.max;n++}}if(n){try{save()}catch(e){}}}catch(e){}},1500);
 /* límite diario de asaltos */
 const sr0=startReal0;
 startReal0=function(id,d){if(!/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(String(id)))return sr0.apply(this,arguments);const rv=!!(BTL&&BTL.rvNext),cmp=CSON()&&window.__MMODE!='norm';if(rv)return sr0.apply(this,arguments);
   if(cmp){if(CS&&CS.left<=0){try{toast80('Ya hiciste tus '+CS.quota+' ataques competitivos de hoy. Puedes seguir con batallas normales.')}catch(e){}return}return sr0.apply(this,arguments)}
-  if(P.pass!==undefined&&P.raids_used>=P.raids_max){try{toast80('Batallas normales: '+P.raids_used+'/'+P.raids_max+' de hoy.'+(CSON()&&CS.left>0?' Te quedan '+CS.left+' competitivas.':'')+(P.pass?'':' Con el pase premium tienes +10 al día'))}catch(e){}return}
+  if(P.pass!==undefined&&P.raids_used>=P.raids_max){try{toast80('Batallas normales: '+P.raids_used+'/'+P.raids_max+' de hoy.'+(CSON()&&CS.left>0?' Te quedan '+CS.left+' competitivas.':'')+(P.pass?'':' El pase premium da +10 ataques competitivos al día'))}catch(e){}return}
  P.raids_used++;setTimeout(()=>{try{perkRefresh()}catch(e){}},60000);return sr0.apply(this,arguments)};
 })();
 
