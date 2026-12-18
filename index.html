@@ -585,7 +585,7 @@ var BRI=(function(){const S=(p,x)=>`<svg class="bri" viewBox="0 0 24 24" fill="n
 var BRFX=(function(){const d={spark:1,conf:1,amb:1,rip:1,shk:1,vib:1};try{const j=JSON.parse(localStorage.getItem('brfx')||'{}');for(const k in d)if(j[k]===0||j[k]===1)d[k]=j[k]}catch(e){}return d})();function brfxSave(){try{localStorage.setItem('brfx',JSON.stringify(BRFX))}catch(e){}}
 var brSlotOk=function(){return false},brSlotDot=function(){return false};
 
-const BUILD='v97';
+const BUILD='v98';
 const IMG_DIR='img/',IMGS={ranking:1};
 const ICO=(k,fb)=>IMGS[k]?`<img class=pic src="${IMG_DIR}${k}.png" alt="" draggable=false onerror="this.replaceWith(document.createTextNode('${fb}'))">`:fb;
 const OFFLINE=false;let N=50,TW=36,TH=25,OX=340,OY=84,VT=0,cv=document.getElementById('c'),g=cv.getContext('2d'),K='clanclash2';
@@ -4047,7 +4047,7 @@ function leagueOf(tr){let r=LEAGUES[0];for(const l of LEAGUES)if((tr|0)>=l[0])r=
 var GST=null,MM={on:0,seen:[],cur:null,load:0,msg:'',cost:0,paid:0,warn:0},FBV={on:0,kind:'bug',list:null,busy:0,msg:''};
 const myHall=()=>Math.max(1,...(S&&S.b?S.b.filter(x=>x.t=='hall').map(x=>x.lv):[1]));
 /* --- interceptar errores de mantenimiento / fin de beta en cualquier llamada al servidor --- */
-const LZ81=new Set(['profile_state','trn_state','clan_state','pass_state','pre_state','ref_me','pl_state','events_state']);let LZI81=0,LZT81={};['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{LZI81=Date.now()},true));
+const LZ81=new Set(['profile_state','trn_state','clan_state','pass_state','pre_state','ref_me','pl_state','events_state']);let LZI81=0,LZT81={};setTimeout(()=>{for(const f of [()=>psFetch91(true),()=>evFetch91(),()=>window.clan90&&clan90.load(true),()=>prfLoad()]){try{const r=f();r&&r.catch&&r.catch(()=>{})}catch(_){}}},96000);['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{LZI81=Date.now()},true));
 function lzGate81(o){return function(n,a,opt){if(LZ81.has(n)){const t=Date.now();if(t-LZI81<6000)LZT81[n]=t;else if(performance.now()<90000||(LZT81[n]&&t-LZT81[n]<600000))return Promise.resolve({data:null,error:{message:'diferido'}});else LZT81[n]=t}return o(n,a,opt)}}
 const QX82=/^(save_state|time_sync|find_match|_?gate|attack|end_|start_|battle|buy|claim|collect|upgrade|train|place|move|sell|donate|redeem|login|tg_|pw_)/;let QR82=0,QW82=[];
 function qGate82(o){const pump=()=>{while(QR82<2&&QW82.length){const j=QW82.shift();QR82++;j.f().then(j.ok,j.no).finally(()=>{QR82--;setTimeout(pump,120)})}};
