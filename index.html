@@ -585,7 +585,7 @@ var BRI=(function(){const S=(p,x)=>`<svg class="bri" viewBox="0 0 24 24" fill="n
 var BRFX=(function(){const d={spark:1,conf:1,amb:1,rip:1,shk:1,vib:1};try{const j=JSON.parse(localStorage.getItem('brfx')||'{}');for(const k in d)if(j[k]===0||j[k]===1)d[k]=j[k]}catch(e){}return d})();function brfxSave(){try{localStorage.setItem('brfx',JSON.stringify(BRFX))}catch(e){}}
 var brSlotOk=function(){return false},brSlotDot=function(){return false};
 
-const BUILD='v96';
+const BUILD='v97';
 const IMG_DIR='img/',IMGS={ranking:1};
 const ICO=(k,fb)=>IMGS[k]?`<img class=pic src="${IMG_DIR}${k}.png" alt="" draggable=false onerror="this.replaceWith(document.createTextNode('${fb}'))">`:fb;
 const OFFLINE=false;let N=50,TW=36,TH=25,OX=340,OY=84,VT=0,cv=document.getElementById('c'),g=cv.getContext('2d'),K='clanclash2';
@@ -1228,7 +1228,7 @@ var _lb=0;function syncBase(f){if(!sb||!ME||BAN||mode!='v'||!_ent)return;const n
  sb.rpc('save_state',p).then(r=>{if(r.error){lastW='';return}const d=r.data;if(d&&d.ok===false){lastW='';svRollback(d)}})}
 function svRollback(d){try{
  if(d&&d.save&&d.save.b){S=d.save;S.army={...fresh().army,...S.army};S.sp=S.sp||fresh().sp;S.b.forEach(b=>{if(b.hp<=0)b.hp=b.max});S.name=S.name||ME;mode='v';pk=null;tab=null;sel=null;try{ensureS()}catch(e){}
-  note('<b>Partida restaurada</b><br>El servidor detectó un cambio no válido en tus recursos y volvió a la última versión válida.')}
+  note(d&&d.rb97?'<b>Ajuste de balance</b><br>Tu aldea se adaptó al nuevo ritmo del juego (Ayuntamiento 3). Recibiste un reembolso parcial.':'<b>Partida restaurada</b><br>El servidor detectó un cambio no válido en tus recursos y volvió a la última versión válida.')}
  else location.reload()}catch(e){location.reload()}}
 async function findReal(){if(!sb)return;flash('Buscando rival…');try{
  const r=await sb.rpc('find_opponent');
@@ -4047,7 +4047,7 @@ function leagueOf(tr){let r=LEAGUES[0];for(const l of LEAGUES)if((tr|0)>=l[0])r=
 var GST=null,MM={on:0,seen:[],cur:null,load:0,msg:'',cost:0,paid:0,warn:0},FBV={on:0,kind:'bug',list:null,busy:0,msg:''};
 const myHall=()=>Math.max(1,...(S&&S.b?S.b.filter(x=>x.t=='hall').map(x=>x.lv):[1]));
 /* --- interceptar errores de mantenimiento / fin de beta en cualquier llamada al servidor --- */
-const LZ81=new Set(['profile_state','trn_state','clan_state','pass_state','pre_state','ref_me','pl_state','ad_state','events_state']);let LZI81=0,LZT81={};['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{LZI81=Date.now()},true));
+const LZ81=new Set(['profile_state','trn_state','clan_state','pass_state','pre_state','ref_me','pl_state','events_state']);let LZI81=0,LZT81={};['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{LZI81=Date.now()},true));
 function lzGate81(o){return function(n,a,opt){if(LZ81.has(n)){const t=Date.now();if(t-LZI81<6000)LZT81[n]=t;else if(performance.now()<90000||(LZT81[n]&&t-LZT81[n]<600000))return Promise.resolve({data:null,error:{message:'diferido'}});else LZT81[n]=t}return o(n,a,opt)}}
 const QX82=/^(save_state|time_sync|find_match|_?gate|attack|end_|start_|battle|buy|claim|collect|upgrade|train|place|move|sell|donate|redeem|login|tg_|pw_)/;let QR82=0,QW82=[];
 function qGate82(o){const pump=()=>{while(QR82<2&&QW82.length){const j=QW82.shift();QR82++;j.f().then(j.ok,j.no).finally(()=>{QR82--;setTimeout(pump,120)})}};
@@ -8038,7 +8038,7 @@ try{const sr3=sendRaid;sendRaid=async function(id,dep,sur){
    if(await askRetry((ST.retry_max||0)-(ST.retry_used||0))=='y'){if(await doRetry())return{retried:1};msgSet('<b>Registrando ataque…</b>')}}}catch(_){}
  return sr3.apply(this,arguments)}}catch(_){}
 /* ---- arranque ---- */
-let started=0;setInterval(()=>{try{if(started||!on()||mode!='v')return;started=1;loadSdk();load()}catch(_){started=0}},3000);
+let started=0,lt97=0;setInterval(()=>{try{if(!on()||mode!='v')return;if(!started){started=1;lt97=Date.now();loadSdk();load();return}if(!ST&&Date.now()-lt97>5000){lt97=Date.now();loadSdk();load()}}catch(_){started=0}},3000);
 setInterval(()=>{try{const b=document.querySelector('#pre96 [data-a=ad]');if(!b)return;const cl=(ST&&ST.cool_left>0)?ST.cool_left:0;if(busy){b.textContent='⏳ Viendo anuncio…';b.style.opacity=.6;b.style.pointerEvents='none';return}
  const pr=(b.dataset.lbl=b.dataset.lbl||b.textContent);if(cl>0){b.textContent='⏳ Siguiente anuncio en '+cl+' s';b.style.opacity=.6;b.style.pointerEvents='none'}else{b.textContent=pr;b.style.opacity='';b.style.pointerEvents=''}}catch(_){}},500);
 window.ads95={open:()=>{open=1;pn.style.display='flex';draw();load()},state:()=>ST,watch:watch,sdk:loadSdk};
