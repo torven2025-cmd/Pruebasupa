@@ -585,7 +585,7 @@ var BRI=(function(){const S=(p,x)=>`<svg class="bri" viewBox="0 0 24 24" fill="n
 var BRFX=(function(){const d={spark:1,conf:1,amb:1,rip:1,shk:1,vib:1};try{const j=JSON.parse(localStorage.getItem('brfx')||'{}');for(const k in d)if(j[k]===0||j[k]===1)d[k]=j[k]}catch(e){}return d})();function brfxSave(){try{localStorage.setItem('brfx',JSON.stringify(BRFX))}catch(e){}}
 var brSlotOk=function(){return false},brSlotDot=function(){return false};
 
-const BUILD='v110';
+const BUILD='v111';
 const IMG_DIR='img/',IMGS={ranking:1};
 const ICO=(k,fb)=>IMGS[k]?`<img class=pic src="${IMG_DIR}${k}.png" alt="" draggable=false onerror="this.replaceWith(document.createTextNode('${fb}'))">`:fb;
 const OFFLINE=false;let N=50,TW=36,TH=25,OX=340,OY=84,VT=0,cv=document.getElementById('c'),g=cv.getContext('2d'),K='clanclash2';
@@ -11701,6 +11701,8 @@ root.addEventListener('click',async e=>{const t=e.target.closest('[data-a]');if(
   else if(a=='cancel'){await rpc('mk2_cancel',{p_id:+id});try{MK=await rpc('mk2_browse')}catch(_){}}
   await refresh()}catch(er){toast(errTxt(er));md=null;try{await refresh()}catch(_){}}finally{busy=0}});
 b.onclick=async()=>{wv=false;root.style.display='block';tab='ch';md=null;draw();await refresh()};
+async function supCheck(){try{if(typeof sb=='undefined'||!sb||typeof ME=='undefined'||!ME||document.hidden)return;const r=await sb.rpc('my_feedback');const L=((r&&r.data)||[]).filter(f=>f.kind=='soporte'&&f.reply&&f.replied_at);if(!L.length)return;const key='br_sup_seen';let seen=0;try{seen=+localStorage.getItem(key)||0}catch(_){}const top=L.reduce((a,f)=>Math.max(a,Date.parse(f.replied_at)||0),0);if(!seen){try{localStorage.setItem(key,String(top))}catch(_){}if(Date.now()-top>864e5)return}if(top>seen){try{localStorage.setItem(key,String(top))}catch(_){}const f=L.find(f=>Date.parse(f.replied_at)==top);const m='🆘 '+x('supt')+': '+String(f.reply).slice(0,120);try{note(m)}catch(_){toast(m)}}}catch(_){}}
+setTimeout(supCheck,9000);setInterval(supCheck,240000);
 window.CF2={open:b.onclick,wallet:nd=>{wneed=nd&&nd.n?nd:null;md=null;wv=true;wt='dep';root.style.display='block';WS=null;draw();loadW()}};
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-wal1]');if(!t)return;e.stopPropagation();e.preventDefault();try{document.getElementById('menu').style.display='none'}catch(_){}try{CF2.wallet()}catch(_){}},true);
 })();
