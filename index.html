@@ -2138,7 +2138,7 @@ const TUTS=[
  {m:'Ahora un <b>Cuartel</b>: Martillo → Ejército → Cuartel. Sin él no hay tropas.',hl:()=>sel?'[data-ok]':UI.shop?(UI.cat!='mil'?'[data-sk=mil]':'[data-b=rax]'):'[data-tab=shop]',ok:()=>cnt('rax')>=1,on:()=>{if(!S.tutRew)S.e=Math.max(S.e,800)}},
  {m:'Toca el cuartel y pulsa <b>Entrenar</b>.',hlMap:()=>(!pk||pk.t!='rax')&&!UI.train?rxB():null,hl:()=>UI.train?null:(pk&&pk.t=='rax'&&!pk.nb)?'[data-ta]':null,ok:()=>UI.train,on:()=>{if(S.tutRew)return;const r=rxB();if(r&&r.up>2)r.up=r.ut=2;S.e=Math.max(S.e,400)}},
  {m:'Entrena unos <b>Guerreros</b>: toca su tarjeta (mantén pulsado para varios). Cuando falta elixir la tarjeta se ve gris.',hl:()=>UI.train?'[data-tr=barb]':null,ok:()=>(S.army.barb||0)+qAll().filter(j=>j.k=='barb').reduce((a,j)=>a+j.n,0)>=4,after:()=>{if(!S.tutRew){for(const j of qAll())S.army[j.k]=(S.army[j.k]||0)+j.n;for(const b of S.b)if(b.q)b.q=[];S.q=[]}UI.train=0;snd('done')}},
- {m:'¡Tropas listas! Ahora ataca una aldea de práctica.',hl:()=>UI.train?null:(UI.btl?'[data-bgo=solo]':'[data-a]'),ok:()=>mode=='a',on:()=>{UI.train=0;pk=null;tab=null}},
+ {m:'¡Tropas listas! Ahora ataca una aldea de práctica.',hl:()=>UI.train?null:(UI.btl?'[data-bgo=solo]':'[data-a]'),ok:()=>mode=='a',on:()=>{UI.train=0;pk=null;tab=null;if(!S.tutRew)S.army.barb=Math.max(S.army.barb||0,12)}},
  {m:'Toca el terreno verde, <b>lejos de los edificios</b>, para desplegar tropas. Toca varias veces.',ok:()=>mode!='a'||A.tr.length>=3},
  {m:'<b>💥 Romper todo</b> / <b>🎯 Lo necesario</b> decide qué atacan tus tropas. <b>🏳️ Rendirse</b> termina el ataque sin botín.',next:1,skip:()=>mode!='a',hl:()=>'[data-gm]'},
  {m:'¡Destruye lo que puedas! Más del 50% o el ayuntamiento dan estrellas.',ok:()=>mode=='v'},
@@ -4533,7 +4533,7 @@ TUTS.push(
  {m:'Ahora un <b>Cuartel</b>: Martillo → Ejército → Cuartel. Sin él no hay tropas.',hl:()=>sel?'[data-ok]':UI.shop?(UI.cat!='mil'?'[data-sk=mil]':'[data-b=rax]'):'[data-tab=shop]',ok:()=>cnt('rax')>=1,on:()=>{if(!S.tutRew)S.e=Math.max(S.e,800)}},
  {m:'Toca el cuartel y pulsa <b>Entrenar</b>.',hlMap:()=>(!pk||pk.t!='rax')&&!UI.train?rxB():null,hl:()=>UI.train?null:(pk&&pk.t=='rax'&&!pk.nb)?'[data-ta]':null,ok:()=>UI.train,on:()=>{if(S.tutRew)return;const r=rxB();if(r&&r.up>2)r.up=r.ut=2;S.e=Math.max(S.e,400)}},
  {m:'Entrena unos <b>Guerreros</b>: toca su tarjeta (mantén pulsado para varios). Si falta elixir la tarjeta se ve gris.',hl:()=>UI.train?'[data-tr=barb]':null,ok:()=>(S.army.barb||0)+qAll().filter(j=>j.k=='barb').reduce((a,j)=>a+j.n,0)>=4,after:()=>{if(!S.tutRew){for(const j of qAll())S.army[j.k]=(S.army[j.k]||0)+j.n;for(const b of S.b)if(b.q)b.q=[];S.q=[]}UI.train=0;snd('done')}},
- {m:'¡Tropas listas! Pulsa <b>Batalla</b> y elige <b>Atacar</b> en la aldea de práctica.',hl:()=>UI.train?null:(UI.btl?'[data-bgo=solo]':'[data-a]'),ok:()=>mode=='a',on:()=>{UI.train=0;pk=null;tab=null}},
+ {m:'¡Tropas listas! Pulsa <b>Batalla</b> y elige <b>Atacar</b> en la aldea de práctica.',hl:()=>UI.train?null:(UI.btl?'[data-bgo=solo]':'[data-a]'),ok:()=>mode=='a',on:()=>{UI.train=0;pk=null;tab=null;if(!S.tutRew)S.army.barb=Math.max(S.army.barb||0,12)}},
  {m:'Tienes <b>30 segundos</b> para estudiar la base: arrastra para moverte y pellizca para hacer zoom. En la <b>zona roja</b> no puedes desplegar. Si no te gusta, pulsa <b>Siguiente</b>.',next:1,skip:()=>mode!='a'},
  {m:'Toca el terreno verde <b>lejos de los edificios</b> para soltar un guerrero. <b>Mantén pulsado</b> para soltar varios. ¡Al desplegar empiezan los 3 minutos!',ok:()=>mode!='a'||A.tr.length>=4},
  {m:'Tus tropas atacan solas: los guerreros van a lo más cercano, los <b>gigantes</b> a las defensas, los <b>duendes</b> a los recursos y los <b>bombarderos</b> a los muros.',next:1,skip:()=>mode!='a'},
@@ -11731,4 +11731,55 @@ window.CF2={open:b.onclick,wallet:nd=>{wneed=nd&&nd.n?nd:null;md=null;wv=true;wt
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-wal1]');if(!t)return;e.stopPropagation();e.preventDefault();try{document.getElementById('menu').style.display='none'}catch(_){}try{CF2.wallet()}catch(_){}},true);
 })();
 
-</script></body></html>
+</script><script>
+/* ===== Hoy: siguiente meta, misiones y economia oculta hasta Ayuntamiento 3 ===== */
+(function(){
+const D={es:{btn:'Hoy',t:'Tu día',next:'Siguiente meta',go:'Ir',rax:'Construye un Cuartel',hall:'Mejora tu Ayuntamiento',army:'Entrena tropas',build:'Tienes un constructor libre: mejora algo',atk:'Ataca y gana estrellas',mis:'Misiones diarias',claim:'Reclamar todo ({n})',see:'Ver misiones',lock:'Cofres y mercado se abren con Ayuntamiento 3.',chest:'Abrir cofres',vip:'VIP {n}: +{m} anuncios en el mercado'},
+en:{btn:'Today',t:'Your day',next:'Next goal',go:'Go',rax:'Build a Barracks',hall:'Upgrade your Town Hall',army:'Train troops',build:'A builder is free: upgrade something',atk:'Attack and earn stars',mis:'Daily missions',claim:'Claim all ({n})',see:'See missions',lock:'Chests and market unlock at Town Hall 3.',chest:'Open chests',vip:'VIP {n}: +{m} market listings'},
+pt:{btn:'Hoje',t:'Seu dia',next:'Próxima meta',go:'Ir',rax:'Construa um Quartel',hall:'Melhore sua Prefeitura',army:'Treine tropas',build:'Há um construtor livre: melhore algo',atk:'Ataque e ganhe estrelas',mis:'Missões diárias',claim:'Resgatar tudo ({n})',see:'Ver missões',lock:'Baús e mercado abrem na Prefeitura 3.',chest:'Abrir baús',vip:'VIP {n}: +{m} anúncios no mercado'},
+ru:{btn:'Сегодня',t:'Твой день',next:'Следующая цель',go:'Вперёд',rax:'Построй казарму',hall:'Улучши ратушу',army:'Обучи войска',build:'Строитель свободен: улучши что-нибудь',atk:'Атакуй и получай звёзды',mis:'Ежедневные задания',claim:'Забрать всё ({n})',see:'Задания',lock:'Сундуки и рынок откроются с ратушей 3.',chest:'Открыть сундуки',vip:'VIP {n}: +{m} лотов на рынке'}};
+const x=(k,o)=>{let l='es';try{l=window.T93.lang()||'es'}catch(_){}let s=(D[l]||D.es)[k];for(const q in o||{})s=s.replace('{'+q+'}',o[q]);return s};
+const st=document.createElement('style');st.textContent=`body.new90 #cf2b,body.new90 [data-mk95]{display:none!important}
+#hoy90b{cursor:pointer;background:linear-gradient(180deg,#ffe27a,#f59a12);color:#3a2100;border:2px solid #523004;border-radius:14px;padding:8px 10px;font-weight:900;font-size:13px;text-align:center;pointer-events:auto;position:relative}
+#hoy90b.dot:after{content:'';position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#e8332a;border:2px solid #fff}
+#hoy90{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:#0009;padding:16px}
+#hoy90 .bx{width:100%;max-width:360px;max-height:86vh;overflow:auto;background:#1d2a42;color:#fff;border:3px solid #080c14;border-radius:18px;padding:14px}
+#hoy90 .cd{background:#ffffff14;border-radius:12px;padding:10px;margin-top:10px;font-weight:700;font-size:14px}
+#hoy90 button{width:100%;margin-top:8px}`;document.head.appendChild(st);
+const btn=document.createElement('div');btn.id='hoy90b';btn.setAttribute('role','button');
+const pn=document.createElement('div');pn.id='hoy90';document.body.appendChild(pn);
+const th=()=>{try{const h=S.b.find(b=>b.t=='hall');return h?h.lv:1}catch(_){return 1}};
+const isNew=()=>{const E=window.ECON||{};return th()<3&&!(E.gems_paid>0)&&!(E.vip>0)};
+function goal(){const b=S.b,h=b.find(q=>q.t=='hall'),r=b.find(q=>q.t=='rax'),busy=b.some(q=>q.up>0);
+ const open=(o,c)=>()=>{if(o){pk=o;tab='info'}else{pk=null;UI.shop=1;if(c)UI.cat=c}ui()};
+ if(!r)return{k:'rax',go:open(null,'mil')};
+ if(h&&h.lv<2&&!h.up)return{k:'hall',go:open(h)};
+ if(!Object.values(S.army||{}).some(n=>n>0))return{k:'army',go:open(r)};
+ if(!busy)return{k:'build',go:open(null)};
+ return{k:'atk',go:()=>{const a=document.querySelector('[data-a]');if(a)a.click()}}}
+const ready=()=>{try{dRoll();return MIS.filter(m=>!S.daily.c[m.k]&&(S.daily.p[m.k]||0)>=m.t)}catch(_){return[]}};
+function draw(){const g=goal(),r=ready(),E=window.ECON||{},done=(()=>{try{return MIS.filter(m=>S.daily.c[m.k]).length+'/'+MIS.length}catch(_){return''}})();
+ pn.innerHTML=`<div class=bx><b style="font-size:19px">📅 ${x('t')}</b>
+ <div class=cd>🎯 ${x('next')}<br><span style="font-size:16px">${x(g.k)}</span><button data-h90=go>${x('go')}</button></div>
+ <div class=cd>📜 ${x('mis')} ${done}${r.length?`<button data-h90=claim>${x('claim',{n:r.length})}</button>`:''}<button data-h90=mis>${x('see')}</button></div>
+ <div class=cd>${isNew()?'🔒 '+x('lock'):`🎁<button data-h90=chest>${x('chest')}</button>`}</div>
+ ${E.vip>0?`<div class=cd>⭐ ${x('vip',{n:E.vip,m:2*E.vip})}</div>`:''}
+ <button data-h90=x>✕</button></div>`}
+const shut=()=>{pn.style.display='none'};
+btn.addEventListener('click',()=>{draw();pn.style.display='flex'});
+let busy=0;
+pn.addEventListener('click',async e=>{if(e.target===pn)return shut();const b=e.target.closest('[data-h90]');if(!b||busy)return;const a=b.dataset.h90;
+ if(a=='x')return shut();
+ if(a=='go'){const g=goal();shut();g.go();return}
+ if(a=='mis'){shut();showMissions();return}
+ if(a=='chest'){shut();if(window.CF2)CF2.open();return}
+ if(a=='claim'){busy=1;try{for(const m of ready())await mClaim(m.k);ui()}finally{busy=0}draw()}});
+setInterval(()=>{try{
+ const tut=S.tut!=null&&S.tut<TUTS.length,H=document.getElementById('hud127');
+ document.body.classList.toggle('new90',isNew());
+ if(H&&!H.contains(btn))H.appendChild(btn);
+ btn.style.display=mode=='v'&&!tut?'':'none';btn.textContent='📅 '+x('btn');btn.classList.toggle('dot',ready().length>0)}catch(_){}},1000);
+let tries=0;const eco=setInterval(()=>{try{if(typeof sb!='undefined'&&sb&&ME&&window.econ90){window.econ90();clearInterval(eco)}}catch(_){}if(++tries>60)clearInterval(eco)},2000);
+})();
+</script>
+</body></html>
