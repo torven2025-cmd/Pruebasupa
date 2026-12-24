@@ -11749,7 +11749,7 @@ const st=document.createElement('style');st.textContent=`body.new90 #cf2b,body.n
 const btn=document.createElement('div');btn.id='hoy90b';btn.setAttribute('role','button');
 const pn=document.createElement('div');pn.id='hoy90';document.body.appendChild(pn);
 const th=()=>{try{const h=S.b.find(b=>b.t=='hall');return h?h.lv:1}catch(_){return 1}};
-const isNew=()=>{const E=window.ECON||{};return th()<3&&!(E.gems_paid>0)&&!(E.vip>0)};
+const isNew=()=>{const E=window.ECON||{};return !!E.v2&&!E.used&&th()<3&&!(E.gems_paid>0)&&!(E.vip>0)};
 function goal(){const b=S.b,h=b.find(q=>q.t=='hall'),r=b.find(q=>q.t=='rax'),busy=b.some(q=>q.up>0);
  const open=(o,c)=>()=>{if(o){pk=o;tab='info'}else{pk=null;UI.shop=1;if(c)UI.cat=c}ui()};
  if(!r)return{k:'rax',go:open(null,'mil')};
