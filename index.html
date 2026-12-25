@@ -11266,12 +11266,18 @@ window.__HUD127CSS="\n/* ===== v129 HUD: men\u00fa desplegable, columnas, botone
 
 /* ===== v129: HUD desplegable ===== */
 (function(){
-const MAP=[['button[data-menu]','Menú','#6b7a99','l'],['button[data-ms]','Misiones','#3b82f6','l'],['button[data-l]','Ranking','#e39a00','l'],['button[data-sl]','Ruleta','#ef5b3d','l'],
- ['#ev85b','Eventos','#9b5de5','l'],['#ps92b','Pase','#22b455','l'],['#lg92b','Liga','#14a3a3','l'],['[data-mk95]','Bolsa','#2fbf71','r'],['[data-ad95]','Anuncios','#e0457b','r']];
+const MAP=[['button[data-menu]','Menú','#6b7a99','l'],['#cmp115','Competir','#e39a00','l'],['#ps92b','Pase','#22b455','l'],['[data-mk95]','Bolsa','#2fbf71','r'],['[data-ad95]','Anuncios','#e0457b','r']];
 const H=document.createElement('div');H.id='hud127';
 H.innerHTML='<button id=tg127 aria-label="Menú rápido" aria-expanded="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></i></button><div id=pn127></div>';
 const R=document.createElement('div');R.id='hr127';document.body.appendChild(H);document.body.appendChild(R);
 const P=H.querySelector('#pn127'),T=H.querySelector('#tg127');
+/* v115: menu compacto. Ranking, Liga y Eventos van juntos en Competir; las misiones estan en Hoy */
+const CMPQ=['button[data-l]','#lg92b','#ev85b'],CN={es:['Competir','Ranking','Liga','Eventos'],en:['Compete','Ranking','League','Events'],pt:['Competir','Ranking','Liga','Eventos'],ru:['Битвы','Рейтинг','Лига','События']};
+const cn=()=>{let l='es';try{l=window.T93.lang()||'es'}catch(_){}return CN[l]||CN.es};
+const cs=document.createElement('button');cs.id='cmp115';cs.setAttribute('aria-hidden','true');cs.tabIndex=-1;cs.style.cssText='position:fixed;left:-999px;top:0';cs.innerHTML='<img alt="">';document.body.appendChild(cs);
+const sh=document.createElement('div');sh.id='cmps115';sh.style.cssText='position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:#0009;padding:16px';document.body.appendChild(sh);
+cs.addEventListener('click',()=>{const n=cn();sh.innerHTML='<div style="width:100%;max-width:300px;background:#1d2a42;color:#fff;border:3px solid #080c14;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px"><b style="font-size:19px">🏆 '+n[0]+'</b>'+CMPQ.map((q,i)=>document.querySelector(q)?'<button data-c115="'+i+'">'+n[i+1]+'</button>':'').join('')+'<button data-c115=x>✕</button></div>';sh.style.display='flex'});
+sh.addEventListener('click',e=>{const b=e.target.closest('[data-c115]');if(!b&&e.target!==sh)return;sh.style.display='none';if(!b||b.dataset.c115=='x')return;const o=document.querySelector(CMPQ[+b.dataset.c115]);if(o){o.__fw=1;o.click()}});
 const st=document.createElement('style');st.textContent=window.__HUD127CSS;document.head.appendChild(st);
 const sfx=(r)=>{try{window.popSnd&&window.popSnd(r)}catch(_){}};
 const ICON={'[data-mk95]':"a/39f6dde2047f.webp",'[data-ad95]':"a/d711fe7d4ebf.webp"};
@@ -11288,7 +11294,9 @@ T.addEventListener('click',()=>setOpen(!open));
 document.addEventListener('pointerdown',e=>{if(open&&!H.contains(e.target)&&!R.contains(e.target))setOpen(false)},true);
 const inBattle=()=>typeof mode!='undefined'&&mode!='v';
 function sync(){const hide=inBattle();H.style.display=R.style.display=hide?'none':'';if(hide&&open){open=false;H.classList.remove('open','closing')}
- for(const it of items){const o=document.querySelector(it.q);let ok=false;
+ for(const q of CMPQ.concat('button[data-ms]')){const o=document.querySelector(q);if(o)o.classList.add('hudo127')}
+ {const im=cs.firstChild,from=document.querySelector('button[data-l] img')||document.querySelector('#lg92b img');if(from&&from.src&&im.src!==from.src)im.src=from.src}
+ for(const it of items){const o=document.querySelector(it.q);let ok=false;if(it.q=='#cmp115'){const c=it.b.querySelector('.cp'),t=cn()[0];if(c.textContent!==t)c.textContent=t}
   if(o){o.classList.add('hudo127');const oi=o.querySelector('img');ok=(!!oi||it.fixed)&&getComputedStyle(o).display!=='none';
    if(!it.fixed&&oi&&oi.src&&oi.src!==it.src){it.img.src=oi.src;it.src=oi.src}}
   if(ok!==it.ok){it.ok=ok;it.b.classList.toggle('ok',ok)}}}
@@ -11753,7 +11761,7 @@ en:{btn:'Today',t:'Your day',next:'Next goal',go:'Go',rax:'Build a Barracks',hal
 pt:{btn:'Hoje',t:'Seu dia',next:'Próxima meta',go:'Ir',rax:'Construa um Quartel',hall:'Melhore sua Prefeitura',army:'Treine tropas',build:'Há um construtor livre: melhore algo',atk:'Ataque e ganhe estrelas',mis:'Missões diárias',claim:'Resgatar tudo ({n})',see:'Ver missões',lock:'Baús e mercado abrem na Prefeitura 3.',chest:'Abrir baús',vip:'VIP {n}: +{m} anúncios no mercado'},
 ru:{btn:'Сегодня',t:'Твой день',next:'Следующая цель',go:'Вперёд',rax:'Построй казарму',hall:'Улучши ратушу',army:'Обучи войска',build:'Строитель свободен: улучши что-нибудь',atk:'Атакуй и получай звёзды',mis:'Ежедневные задания',claim:'Забрать всё ({n})',see:'Задания',lock:'Сундуки и рынок откроются с ратушей 3.',chest:'Открыть сундуки',vip:'VIP {n}: +{m} лотов на рынке'}};
 const x=(k,o)=>{let l='es';try{l=window.T93.lang()||'es'}catch(_){}let s=(D[l]||D.es)[k];for(const q in o||{})s=s.replace('{'+q+'}',o[q]);return s};
-const st=document.createElement('style');st.textContent=`body.new90 #cf2b,body.new90 [data-mk95]{display:none!important}
+const st=document.createElement('style');st.textContent=`body.new90 #cf2b,body.new90 [data-mk95],body.v2on [data-mk95]{display:none!important}
 #hoy90b{cursor:pointer;background:linear-gradient(180deg,#ffe27a,#f59a12);color:#3a2100;border:2px solid #523004;border-radius:14px;padding:8px 10px;font-weight:900;font-size:13px;text-align:center;pointer-events:auto;position:relative}
 #hoy90b.dot:after{content:'';position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#e8332a;border:2px solid #fff}
 #hoy90{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:#0009;padding:16px}
@@ -11790,7 +11798,7 @@ pn.addEventListener('click',async e=>{if(e.target===pn)return shut();const b=e.t
  if(a=='claim'){busy=1;try{for(const m of ready())await mClaim(m.k);ui()}finally{busy=0}draw()}});
 setInterval(()=>{try{
  const tut=S.tut!=null&&S.tut<TUTS.length,H=document.getElementById('hud127');
- document.body.classList.toggle('new90',isNew());
+ document.body.classList.toggle('new90',isNew());document.body.classList.toggle('v2on',!!(window.ECON||{}).v2);
  if(H&&!H.contains(btn))H.appendChild(btn);
  btn.style.display=mode=='v'&&!tut?'':'none';btn.textContent='📅 '+x('btn');btn.classList.toggle('dot',ready().length>0)}catch(_){}},1000);
 let tries=0;const eco=setInterval(()=>{try{if(typeof sb!='undefined'&&sb&&ME&&window.econ90){window.econ90();clearInterval(eco)}}catch(_){}if(++tries>60)clearInterval(eco)},2000);
