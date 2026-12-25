@@ -585,7 +585,7 @@ var BRI=(function(){const S=(p,x)=>`<svg class="bri" viewBox="0 0 24 24" fill="n
 var BRFX=(function(){const d={spark:1,conf:1,amb:1,rip:1,shk:1,vib:1};try{const j=JSON.parse(localStorage.getItem('brfx')||'{}');for(const k in d)if(j[k]===0||j[k]===1)d[k]=j[k]}catch(e){}return d})();function brfxSave(){try{localStorage.setItem('brfx',JSON.stringify(BRFX))}catch(e){}}
 var brSlotOk=function(){return false},brSlotDot=function(){return false};
 
-const BUILD='v114';
+const BUILD='v115';
 const IMG_DIR='img/',IMGS={ranking:1};
 const ICO=(k,fb)=>IMGS[k]?`<img class=pic src="${IMG_DIR}${k}.png" alt="" draggable=false onerror="this.replaceWith(document.createTextNode('${fb}'))">`:fb;
 const OFFLINE=false;let N=50,TW=36,TH=25,OX=340,OY=84,VT=0,cv=document.getElementById('c'),g=cv.getContext('2d'),K='clanclash2';
@@ -1380,7 +1380,7 @@ window.BOOTP=boot();
 
 let BAN=0,lu=0,OPL=[],OPS=null,OPD=null,AP=[],AS=null,OPW=0;
 const oppEl=document.getElementById('opp'),admEl=document.getElementById('adm'),gateEl=document.getElementById('gate');
-const lcap=b=>b.t=='airsw'?7:b.t=='cauldron'?5:b.t=='lab'?8:b.t=='rocket'?8:b.t=='mortar'?8:b.t=='camp'?CMP.length-1:b.t=='tower'||b.t=='cannon'?13:isSt(b)?STO.length-1:isMn(b)?MT(b).length-1:b.t=='bomb'?7:TRUP[b.t]?TRUP[b.t].c.length-1:b.t=='hut'||b.t=='kalt'||b.t=='cclan'||TY[b.t].trap?1:b.t=='rax'?12:b.t=='lab'?10:b.t=='hall'?10:b.t=='wall'?8:lc();
+const lcap=b=>b.t=='wizard'?Math.max(1,Math.min(7,hl()-3)):b.t=='airsw'?7:b.t=='cauldron'?5:b.t=='lab'?8:b.t=='rocket'?8:b.t=='mortar'?8:b.t=='camp'?CMP.length-1:b.t=='tower'||b.t=='cannon'?13:isSt(b)?STO.length-1:isMn(b)?MT(b).length-1:b.t=='bomb'?7:TRUP[b.t]?TRUP[b.t].c.length-1:b.t=='hut'||b.t=='kalt'||b.t=='cclan'||TY[b.t].trap?1:b.t=='rax'?12:b.t=='lab'?10:b.t=='hall'?10:b.t=='wall'?8:lc();
 const isAdm=()=>!!ONL&&S.name==='spidxr';
 const grp=b=>b.g?S.b.filter(x=>x.g===b.g):[b];
 const inPoly=(p,x,y)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>y)!=(p[j][1]>y)&&x<(p[j][0]-p[i][0])*(y-p[i][1])/(p[j][1]-p[i][1])+p[i][0])c=!c;return c};
@@ -1589,7 +1589,7 @@ const lvP=(id,f)=>{LVP[id]=f;return `<i class=pb><u data-pb="${id}"></u></i>`};
 const syncLV=r=>{r.querySelectorAll('[data-lv]').forEach(e=>{const v=LV[e.dataset.lv];if(v!=null&&e.textContent!==String(v))e.textContent=v});r.querySelectorAll('[data-pb]').forEach(e=>{const v=Math.round(Math.max(0,Math.min(1,LVP[e.dataset.pb]||0))*100)+'%';if(e.style.width!==v)e.style.width=v})};
 const fmtT=s=>{s=Math.ceil(s);if(s>=3600)return fmtHM(s);return s>=60?(s/60|0)+'m'+String(s%60).padStart(2,'0')+'s':s+'s'};
 const ico=t=>TY[t].e||{wblock:'🧱',scout:'🔭',wall:'🧱'}[t]||'🏠';
-const dmgOf=(b,l=b.lv)=>b.t=='rocket'?RKT[Math.min(8,Math.max(1,l))].dmg:b.t=='mortar'?MOR[Math.min(8,Math.max(1,l))].dmg:b.t=='tower'?TWR[Math.min(13,Math.max(1,l))].dmg:b.t=='cannon'?CAN[Math.min(13,Math.max(1,l))].dmg:Math.round(TY[b.t].dmg*(1+.65*(l-1)));
+const dmgOf=(b,l=b.lv)=>b.t=='rocket'?RKT[Math.min(8,Math.max(1,l))].dmg:b.t=='mortar'?MOR[Math.min(8,Math.max(1,l))].dmg:b.t=='tower'?TWR[Math.min(13,Math.max(1,l))].dmg:b.t=='cannon'?CAN[Math.min(13,Math.max(1,l))].dmg:Math.round(TY[b.t].dmg*(1+(b.t=='wizard'?.25:.65)*(l-1)));
 const rtOf=b=>b.t=='rocket'?1:b.t=='mortar'?5:b.t=='tower'?.76:b.t=='cannon'?1.25:TY[b.t].rt*Math.max(.55,1-.06*(b.lv-1));
 const rgOf=b=>b.t=='rocket'?10:b.t=='mortar'?11:b.t=='tower'?10:b.t=='cannon'?9:TY[b.t].rg+.3*(b.lv-1);
 BT.hall=60;TS.sc=10;
@@ -6323,7 +6323,7 @@ setInterval(()=>{try{if(typeof mode=='undefined'||mode!='v'||!S||!S.b||document.
 /* ---- ruleta en la barra inferior ---- */
 document.getElementById('panel').addEventListener('click',e=>{const b=e.target.closest('[data-sl]');if(!b)return;try{const s=document.getElementById('slotBtn');if(s)s.click()}catch(x){}},true);
 window.brSlotDot=()=>{try{const d=document.querySelector('#slotBtn .dot');return !!d&&getComputedStyle(d).display!='none'}catch(e){return false}};
-window.brSlotOk=()=>{try{return typeof TUTS=='undefined'||(S.tut||0)>=TUTS.length}catch(e){return true}};
+window.brSlotOk=()=>false; /* v115: la ruleta se retiro */
 /* ---- bucle de estado ---- */
 let wasV=false;
 setInterval(()=>{try{const v=typeof mode!='undefined'&&mode=='v'&&S&&S.b;if(v&&!wasV){skLoad();lgLast=-1}wasV=!!v;skBtn();goalDraw();if(v&&tutDone())lgCheck()}catch(e){}},1200);
@@ -11732,6 +11732,17 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 })();
 
 </script><script>
+/* ===== v115: equilibrio de batalla (simulado de Ayuntamiento 1 a 10) ===== */
+(function(){
+/* defensas de tierra: el dano crecia mas rapido que la vida de las tropas */
+for(const T of[CAN,TWR,MOR])T.forEach((r,i)=>{if(r){const f=Math.pow(.95,Math.max(0,Math.min(i,7)-2));r.dmg=+(r.dmg*f).toFixed(1);if(r.dps)r.dps=Math.round(r.dps*f)}});
+RKT.forEach(r=>{if(r){r.dmg=Math.round(r.dmg*.75);if(r.dps)r.dps=Math.round(r.dps*.75)}});
+/* tropas: [vida, dano] por nivel */
+const G={barb:[1.1,1.03],arch:[1.1,1.03],gob:[1.08,1],giant:[1.04,1],wb:[1.04,1],mage:[1.01,.94],loon:[1.06,.975],heal:[1.04,1]};
+for(const k in G)if(TLV[k])TLV[k].forEach((r,i)=>{const h=Math.pow(G[k][0],i),d=Math.pow(G[k][1],i);if(r.hp)r.hp=Math.round(r.hp*h);if(r.dps)r.dps=Math.round(r.dps*d);if(r.dd)r.dd=Math.round(r.dd*d)});
+})();
+</script>
+<script>
 /* ===== Hoy: siguiente meta, misiones y economia oculta hasta Ayuntamiento 3 ===== */
 (function(){
 const D={es:{btn:'Hoy',t:'Tu día',next:'Siguiente meta',go:'Ir',rax:'Construye un Cuartel',hall:'Mejora tu Ayuntamiento',army:'Entrena tropas',build:'Tienes un constructor libre: mejora algo',atk:'Ataca y gana estrellas',mis:'Misiones diarias',claim:'Reclamar todo ({n})',see:'Ver misiones',lock:'Cofres y mercado se abren con Ayuntamiento 3.',chest:'Abrir cofres',vip:'VIP {n}: +{m} anuncios en el mercado'},
