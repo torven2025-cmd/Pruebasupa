@@ -1690,7 +1690,7 @@ $e('shop').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retu
  shopDraw();ui()};
 
 /* ---------- tarjeta de estructura seleccionada ---------- */
-function selCard(){const b=pk,d=TY[b.t],mxl=lcap(b),isW=b.t=='wall',nm=isW?'Muro de '+WNM[Math.min(8,b.lv)].toLowerCase():d.n,lvn=Math.min(b.lv,mxl);
+function selCard(){const b=pk,d=TY[b.t],mxl=lcap(b),isW=b.t=='wall',nm=isW?'Muro de '+WNM[Math.min(8,b.lv)].toLowerCase():d.n,lvn=b.lv;
  let h=`<div class=card><div class=ch><span class=ci>${ico(b.t)}</span><div><b>${nm}</b><br><span class=sm>Nv ${lvn}/${mxl} · ❤ ${b.hp|0}/${b.max}${b.ruin?' · 💥 DESTRUIDO':''}</span></div><button class=cx data-desc=1>ℹ</button><button class=cx data-x=1>✕</button></div>`;
  if(UI.desc)h+=`<div class=sm>${DESC[b.t]||''}</div>`;
  if(b.up>0){const T=b.ut||b.up;h+=`<div class=sm>🔨 ${b.nb?'Construyendo':b.rpr?'Reparando':'Mejorando'}… ${lvT('ub',fmtT(b.up))}</div>`+lvP('ubp',1-b.up/T)}
@@ -2348,7 +2348,7 @@ function actBtn(attr,ico,lbl,price,o={}){return `<button class="db ab${o.dis?' o
 const IC_=e=>`<i>${e}</i>`;
 function upWhy(b){const d=TY[b.t];if(b.t=='wall'){if(b.lv>=WMX)return'Nivel máximo';if(!reqOk(b))return'Requiere Ayuntamiento '+(WTH[b.lv+1]||3);return S.g<upc(b)?'Faltan recursos':''}
  if(b.lv>=lcap(b))return'Nivel máximo';if(b.up>0)return'En obras';if(!builders())return'Sin constructor libre';if(!reqOk(b))return isSt(b)?'Requiere Ayuntamiento '+(STO[b.lv+1]||{th:5}).th:isMn(b)?'Requiere Ayuntamiento '+(MT(b)[b.lv+1]||{th:5}).th:b.t=='rax'?'Requiere Ayuntamiento '+RXH[b.lv]:'Faltan requisitos';return S[d.cur]<upc(b)?'Faltan recursos':''}
-function selCard(){const b=pk,d=TY[b.t],isW=b.t=='wall',mxl=lcap(b),lvn=Math.min(b.lv,mxl);
+function selCard(){const b=pk,d=TY[b.t],isW=b.t=='wall',mxl=lcap(b),lvn=b.lv;
  let h=`<div class=selbar><div class=tt>${d.n} <span>(Nivel ${lvn})</span></div>`;
  if(b.up>0){const T=b.ut||b.up;h+=`<div class=sprog>🔨 ${b.nb?'Construyendo':b.rpr?'Reparando':'Mejorando'} ${lvT('ub',fmtT(b.up))}</div>`+lvP('ubp',1-b.up/T)}
  if(isMn(b)&&b.bst>0)h+=`<div class=sprog>⚡ Potenciada x2 ${lvT('bs',fmtHM(b.bst))}</div>`;
@@ -2394,8 +2394,8 @@ function drawPrev(b){const cvp=document.getElementById('ipv');if(!cvp)return;con
  g=sg;OX=sOX;OY=sOY;TH=sTH;VT=sVT;WMAP=sW;c.setTransform(1,0,0,1,0,0)}
 function infoDraw(){const el=document.getElementById('infoM');if(!el)return;if(UI.tinfo&&(UI.train||UI.lab)){tinfoDraw();return}if(UI.tinfo){UI.tinfo=0}el.style.zIndex='';{const pv=document.getElementById('tpv'),cv=document.getElementById('ipv');if(pv&&pv.style.display!='none'){pv.style.display='none';cv.style.display='';_sIh=_sIs=_sIf=_sIk=''}}
  if(!UI.info||!pk||mode!='v'||tab!='info'){el.style.display='none';document.body.classList.remove('info');if(!pk)UI.info=0;_sIk='';return}
- const b=pk,d=TY[b.t],mxl=lcap(b),lvn=Math.min(b.lv,mxl);el.style.display='flex';document.body.classList.add('info');
- const hh=`<div class=ih><b>${d.n}</b> <em>de nivel ${lvn}</em></div><div class=ibar><i style="width:${Math.round(lvn/mxl*100)}%"></i></div>`;
+ const b=pk,d=TY[b.t],mxl=lcap(b),lvn=b.lv;el.style.display='flex';document.body.classList.add('info');
+ const hh=`<div class=ih><b>${d.n}</b> <em>de nivel ${lvn}</em></div><div class=ibar><i style="width:${Math.min(100,Math.round(lvn/mxl*100))}%"></i></div>`;
  if(hh!==_sIh){document.getElementById('iHead').innerHTML=hh;_sIh=hh}
  let st='';for(const[ic,lb,v,n,bar]of statsOf(b))st+=`<div class=st><span class=si>${ic}</span><div><small>${lb}</small><b>${v}${n!=null?` <u>→ ${n}</u>`:''}</b>${bar!=null?`<div class=sb2><i style="width:${Math.round(Math.max(0,Math.min(1,bar))*100)}%"></i></div>`:''}</div></div>`;
  if(b.t=='hall'&&REQ[b.lv])st+='<div class="st wide"><b style="font-size:15px">Requisitos nivel '+(b.lv+1)+'</b><br>'+(REQ[b.lv]||[]).map(([t,n])=>`<span style="color:${cnt(t)>=n?'#2c9a1c':'#c8281a'}">${TY[t].n} ${cnt(t)}/${n}</span>`).join(' · ')+'</div>';
@@ -3645,7 +3645,7 @@ async function btlReplay(id){if(!sb)return;flash('Cargando repetición…');
  try{const r=await sb.rpc('get_replay',{p_raid:id});closeMsg();
   if(r.error||!r.data||!r.data.b){note('La repetición ya no está disponible (se guardan 72 horas).');return}
   rpStart(r.data,id)}catch(e){closeMsg();note('Error de conexión')}}
-function rpStart(R,id){UI.btl=0;const a0={...S.army},s0={...S.sp};
+function rpStart(R,id){if(!(parseInt(String(R.v||'').slice(1))>=115)){note('Esta repetición es de antes del reequilibrio y ya no se puede ver');return}UI.btl=0;const a0={...S.army},s0={...S.sp};
  RPL={R,id,sp:1,i:0,pause:0};REC=null;
  startReal0('replay',{b:R.b,g:0,e:0});
  Object.assign(S.army,a0);Object.assign(S.sp,s0);
@@ -11296,7 +11296,7 @@ const inBattle=()=>typeof mode!='undefined'&&mode!='v';
 function sync(){const hide=inBattle();H.style.display=R.style.display=hide?'none':'';if(hide&&open){open=false;H.classList.remove('open','closing')}
  for(const q of CMPQ.concat('button[data-ms]')){const o=document.querySelector(q);if(o)o.classList.add('hudo127')}
  {const im=cs.firstChild,from=document.querySelector('button[data-l] img')||document.querySelector('#lg92b img');if(from&&from.src&&im.src!==from.src)im.src=from.src}
- for(const it of items){const o=document.querySelector(it.q);let ok=false;if(it.q=='#cmp115'){const c=it.b.querySelector('.cp'),t=cn()[0];if(c.textContent!==t)c.textContent=t}
+ for(const it of items){const o=document.querySelector(it.q);let ok=false;if(it.q=='#cmp115'){const dot=[...document.querySelectorAll('#ev85b .dt,#ev85b .ev91b,#lg92b .dt,#lg92b .dot')].some(e=>e.style.display!='none'&&getComputedStyle(e).display!='none');it.b.classList.toggle('dot115',dot);const c=it.b.querySelector('.cp'),t=cn()[0];if(c.textContent!==t)c.textContent=t}
   if(o){o.classList.add('hudo127');const oi=o.querySelector('img');ok=(!!oi||it.fixed)&&getComputedStyle(o).display!=='none';
    if(!it.fixed&&oi&&oi.src&&oi.src!==it.src){it.img.src=oi.src;it.src=oi.src}}
   if(ok!==it.ok){it.ok=ok;it.b.classList.toggle('ok',ok)}}}
@@ -11749,7 +11749,7 @@ RKT.forEach((r,i)=>{if(r){const f=i<=4?.55:.75;r.dmg=Math.round(r.dmg*f);if(r.dp
 for(const T of[CAN,TWR])T.forEach((r,i)=>{if(r&&i>=12){r.dmg=+(r.dmg*1.6).toFixed(1);if(r.dps)r.dps=Math.round(r.dps*1.6)}});
 if(MOR[8]){MOR[8].dmg=+(MOR[8].dmg*1.6).toFixed(1);if(MOR[8].dps)MOR[8].dps=Math.round(MOR[8].dps*1.6)}
 /* tropas: [vida, dano] por nivel */
-const G={barb:[1.16,1.08],arch:[1.15,1.08],gob:[1.08,1],giant:[1.04,1],wb:[1.04,1],mage:[.99,.92],loon:[1.04,.955],heal:[1.04,1]};
+const G={barb:[1.16,1.08],arch:[1.15,1.08],gob:[1.08,1],giant:[1.04,1],wb:[1.04,1],mage:[.99,.94],loon:[1.04,.955],heal:[1.04,1]};
 for(const k in G)if(TLV[k])TLV[k].forEach((r,i)=>{const h=Math.pow(G[k][0],i),d=Math.pow(G[k][1],i);if(r.hp)r.hp=Math.round(r.hp*h);if(r.dps)r.dps=Math.round(r.dps*d);if(r.dd)r.dd=Math.round(r.dd*d)});
 })();
 </script>
@@ -11762,6 +11762,7 @@ pt:{btn:'Hoje',t:'Seu dia',next:'Próxima meta',go:'Ir',rax:'Construa um Quartel
 ru:{btn:'Сегодня',t:'Твой день',next:'Следующая цель',go:'Вперёд',rax:'Построй казарму',hall:'Улучши ратушу',army:'Обучи войска',build:'Строитель свободен: улучши что-нибудь',atk:'Атакуй и получай звёзды',mis:'Ежедневные задания',claim:'Забрать всё ({n})',see:'Задания',lock:'Сундуки и рынок откроются с ратушей 3.',chest:'Открыть сундуки',vip:'VIP {n}: +{m} лотов на рынке'}};
 const x=(k,o)=>{let l='es';try{l=window.T93.lang()||'es'}catch(_){}let s=(D[l]||D.es)[k];for(const q in o||{})s=s.replace('{'+q+'}',o[q]);return s};
 const st=document.createElement('style');st.textContent=`body.new90 #cf2b,body.new90 [data-mk95],body.v2on [data-mk95]{display:none!important}
+.r127.dot115:after{content:'';position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#e8332a;border:2px solid #fff}
 #hoy90b{cursor:pointer;background:linear-gradient(180deg,#ffe27a,#f59a12);color:#3a2100;border:2px solid #523004;border-radius:14px;padding:8px 10px;font-weight:900;font-size:13px;text-align:center;pointer-events:auto;position:relative}
 #hoy90b.dot:after{content:'';position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#e8332a;border:2px solid #fff}
 #hoy90{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:#0009;padding:16px}
